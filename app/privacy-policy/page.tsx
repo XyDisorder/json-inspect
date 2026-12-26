@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
+import { GITHUB_URL, OG_IMAGE } from "@/lib/siteUrl";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { Metadata } from "next";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "JsonInspect operates 100% client-side. Your JSON data never leaves your browser. Visit statistics are collected only if you accept.",
     type: "website",
     url: "/privacy-policy",
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "/privacy-policy",
@@ -138,7 +140,7 @@ export default function PrivacyPolicyPage() {
             <p>
               If you have questions about this Privacy Policy, please open an issue on the{" "}
               <a
-                href="https://github.com/XyDisorder/json-lens"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-300 transition hover:text-emerald-200"

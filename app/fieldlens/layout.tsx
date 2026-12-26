@@ -1,9 +1,10 @@
 import { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
   title: "Inspect, diff, explore.",
   description:
-    "Free online JSON inspector tool. Explore JSON structures visually, generate TypeScript types, compare JSON files side-by-side, extract paths, and validate JSON syntax. 100% client-side, your data never leaves your browser.",
+    "Free online JSON inspector tool. Explore JSON structures visually, generate TypeScript types, compare JSON files side-by-side, extract paths, and validate JSON syntax. 100% client-side, your JSON never leaves your browser.",
   keywords: [
     "JSON inspector",
     "JSON validator",
@@ -22,9 +23,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "JsonInspect - Inspect, diff, explore.",
     description:
-      "Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly. 100% client-side, no data leaves your browser.",
+      "Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly. 100% client-side, your JSON never leaves your browser.",
     type: "website",
     url: "/fieldlens",
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "/fieldlens",

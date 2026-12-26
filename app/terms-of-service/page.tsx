@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
+import { GITHUB_URL, OG_IMAGE } from "@/lib/siteUrl";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: "Terms of service for JsonInspect. Open source software provided as-is for free use.",
     type: "website",
     url: "/terms-of-service",
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "/terms-of-service",
@@ -31,7 +33,7 @@ export default function TermsOfServicePage() {
 
         <header className="mb-8 space-y-2">
           <h1 className="text-3xl font-semibold text-white">Terms of Service</h1>
-          <p className="text-sm text-slate-400">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+          <p className="text-sm text-slate-400">Last updated: December 4, 2025</p>
         </header>
 
         <div className="prose prose-invert max-w-none space-y-6 text-sm text-slate-300">
@@ -115,7 +117,7 @@ export default function TermsOfServicePage() {
             <p>
               For questions about these Terms of Service, please open an issue on the{" "}
               <a
-                href="https://github.com/XyDisorder/json-lens"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-300 transition hover:text-emerald-200"

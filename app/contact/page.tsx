@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
+import { GITHUB_URL, OG_IMAGE } from "@/lib/siteUrl";
 
 import { Metadata } from "next";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "Get in touch with the JsonInspect team. Report bugs, suggest features, or contribute to the project.",
     type: "website",
     url: "/contact",
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "/contact",
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const githubUrl = "https://github.com/XyDisorder/json-lens";
+  const githubUrl = GITHUB_URL;
   const issuesUrl = `${githubUrl}/issues`;
   const newIssueUrl = `${githubUrl}/issues/new`;
 

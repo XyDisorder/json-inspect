@@ -53,7 +53,7 @@ Compare two JSON side-by-side with:
 
 ### 🧪 8. 100% Client-Side  
 No backend.  
-Your data never leaves your machine.
+Your JSON never leaves your machine.
 
 ### 🎨 9. Clean, minimal UI  
 Modern TailwindCSS interface with smooth interactions, dark mode support, and responsive design.
@@ -62,7 +62,7 @@ Modern TailwindCSS interface with smooth interactions, dark mode support, and re
 
 ## 🧰 Tech Stack
 
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router)
 - **TypeScript**
 - **TailwindCSS**
 - **React Hooks** (pure React + recursion)
@@ -73,15 +73,15 @@ Modern TailwindCSS interface with smooth interactions, dark mode support, and re
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 20.9+ 
 - pnpm (recommended) or npm
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/jsonbuddy.git
-cd jsonbuddy
+git clone https://github.com/XyDisorder/json-inspect.git
+cd json-inspect
 
 # Install dependencies
 pnpm install
@@ -137,14 +137,14 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the MIT License.
 
 ---
 
 ## 🔗 Links
 
 - **Website**: [jsoninspect.com](https://jsoninspect.com)
-- **GitHub**: [github.com/yourusername/jsonbuddy](https://github.com/yourusername/jsonbuddy)
+- **GitHub**: [github.com/XyDisorder/json-inspect](https://github.com/XyDisorder/json-inspect)
 
 ---
 

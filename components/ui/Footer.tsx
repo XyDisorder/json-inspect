@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { GITHUB_URL } from "@/lib/siteUrl";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const githubUrl = "https://github.com/XyDisorder/json-lens"; // Update with your GitHub URL
+  const githubUrl = GITHUB_URL;
 
   return (
     <footer className="border-t border-gray-200 dark:border-white/10 bg-white dark:bg-black/20">

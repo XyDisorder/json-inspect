@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const siteUrl = SITE_URL;
 const siteName = "JsonInspect";
 const siteDescription =
-  "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly. 100% client-side, no data leaves your browser.";
+  "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly. 100% client-side, your JSON never leaves your browser.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -51,20 +51,10 @@ export const metadata: Metadata = {
     siteName,
     title: "JsonInspect - Inspect, diff, explore.",
     description: siteDescription,
-    images: [
-      {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "JsonInspect - Inspect, diff, explore.",
-      },
-    ],
   },
+  // Title, description and image come from each page's Open Graph data.
   twitter: {
     card: "summary_large_image",
-    title: "JsonInspect - Inspect, diff, explore.",
-    description: siteDescription,
-    images: [`${siteUrl}/og-image.png`],
     creator: "@jsoninspect",
   },
   robots: {
@@ -92,12 +82,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-icon",
-    shortcut: "/favicon.ico",
-  },
-  manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

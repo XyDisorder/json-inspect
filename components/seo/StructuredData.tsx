@@ -1,29 +1,17 @@
-"use client";
+import { GITHUB_URL, SITE_URL } from "@/lib/siteUrl";
 
-import Script from "next/script";
-import { SITE_URL } from "@/lib/siteUrl";
+const NAME = "JsonInspect";
+const DESCRIPTION =
+  "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly.";
 
-type StructuredDataProps = {
-  type?: "WebApplication" | "SoftwareApplication" | "WebSite";
-  name?: string;
-  description?: string;
-  url?: string;
-};
-
-export default function StructuredData({
-  type = "WebApplication",
-  name = "JsonInspect",
-  description = "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly.",
-  url = SITE_URL,
-}: StructuredDataProps) {
-  const siteUrl = SITE_URL;
-
-  const webApplicationSchema = {
+// Only state what is true and visible on the site: no ratings without real reviews.
+const schemas = [
+  {
     "@context": "https://schema.org",
-    "@type": type,
-    name,
-    description,
-    url: siteUrl,
+    "@type": "WebApplication",
+    name: NAME,
+    description: DESCRIPTION,
+    url: SITE_URL,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Web Browser",
     offers: {
@@ -42,64 +30,31 @@ export default function StructuredData({
     ],
     browserRequirements: "Requires JavaScript. Requires HTML5.",
     softwareVersion: "1.0.0",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      ratingCount: "1",
-    },
-  };
-
-  const websiteSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name,
-    description,
-    url: siteUrl,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/fieldlens?search={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  const organizationSchema = {
+    name: NAME,
+    description: DESCRIPTION,
+    url: SITE_URL,
+  },
+  {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name,
-    url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
-    sameAs: [
-      "https://github.com/XyDisorder/json-lens",
-    ],
-  };
+    name: NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.png`,
+    sameAs: [GITHUB_URL],
+  },
+];
 
-  return (
-    <>
-      <Script
-        id="structured-data-webapp"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(webApplicationSchema),
-        }}
-      />
-      <Script
-        id="structured-data-website"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema),
-        }}
-      />
-      <Script
-        id="structured-data-organization"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
-        }}
-      />
-    </>
-  );
+export default function StructuredData() {
+  // A plain script tag, so crawlers find the data in the HTML itself.
+  return schemas.map((schema) => (
+    <script
+      key={schema["@type"]}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  ));
 }
-

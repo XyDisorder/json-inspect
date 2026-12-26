@@ -5,7 +5,7 @@ This document outlines the SEO optimizations implemented for JsonInspect.
 ## ✅ Implemented SEO Features
 
 ### 1. Enhanced Metadata
-- **Open Graph tags** for social media sharing
+- **Open Graph tags** for social media sharing, with a generated image (`app/opengraph-image.tsx`)
 - **Twitter Card** metadata
 - **Structured metadata** with keywords, descriptions, and canonical URLs
 - **Page-specific metadata** for all routes
@@ -22,13 +22,13 @@ This document outlines the SEO optimizations implemented for JsonInspect.
 
 ### 4. Structured Data (JSON-LD)
 - **WebApplication** schema for the main tool
-- **WebSite** schema with search functionality
+- **WebSite** schema
 - **Organization** schema with social links
 - Helps search engines understand the content
 
 ### 5. Google Analytics
 - Integrated with proper tracking
-- Page view tracking on route changes
+- Page view tracking on route changes, only after the visitor accepts cookies
 - Requires `NEXT_PUBLIC_GA_MEASUREMENT_ID` environment variable
 
 ## 🔧 Environment Variables
@@ -45,33 +45,25 @@ NEXT_PUBLIC_SITE_URL=https://jsoninspect.com
 
 ## 📝 Next Steps for Better SEO
 
-1. **Create Open Graph Image**
-   - Add an `og-image.png` (1200x630px) in the `public` folder
-   - Update the path in `app/layout.tsx` if needed
-
-2. **Add Logo**
-   - Add a `logo.png` in the `public` folder
-   - Used in structured data
-
-3. **Submit to Search Engines**
+1. **Submit to Search Engines**
    - Submit sitemap to Google Search Console
    - Submit sitemap to Bing Webmaster Tools
 
-4. **Add Verification Codes**
+2. **Add Verification Codes**
    - Uncomment and add verification codes in `app/layout.tsx` metadata
    - For Google Search Console, Bing, Yandex, etc.
 
-5. **Content Optimization**
+3. **Content Optimization**
    - Ensure all pages have unique, descriptive content
    - Add more internal links between pages
    - Consider adding a blog or documentation section
 
-6. **Performance**
+4. **Performance**
    - Optimize images (if any)
    - Ensure fast page load times
    - Use Next.js Image component for images
 
-7. **Accessibility**
+5. **Accessibility**
    - Ensure proper heading hierarchy
    - Add alt text to images
    - Ensure keyboard navigation works

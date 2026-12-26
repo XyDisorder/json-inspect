@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
+import { GITHUB_URL, OG_IMAGE } from "@/lib/siteUrl";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { Metadata } from "next";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "Analytics cookies are used only if you accept them. Your JSON stays in your browser.",
     type: "website",
     url: "/cookie-policy",
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: "/cookie-policy",
@@ -135,7 +137,7 @@ export default function CookiePolicyPage() {
             <p>
               If you have questions about this Cookie Policy, please open an issue on the{" "}
               <a
-                href="https://github.com/XyDisorder/json-lens"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-300 transition hover:text-emerald-200"
