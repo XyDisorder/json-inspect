@@ -73,7 +73,7 @@ Modern TailwindCSS interface with smooth interactions, dark mode support, and re
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 20.9+ 
+- Node.js 20.9+ (22.12+ to run the tests) 
 - pnpm (recommended) or npm
 
 ### Installation
@@ -91,6 +91,12 @@ pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Run the Tests
+
+```bash
+pnpm test
+```
 
 ### Build for Production
 
