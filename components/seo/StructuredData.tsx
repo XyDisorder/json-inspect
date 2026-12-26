@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { SITE_URL } from "@/lib/siteUrl";
 
 type StructuredDataProps = {
   type?: "WebApplication" | "SoftwareApplication" | "WebSite";
@@ -13,9 +14,9 @@ export default function StructuredData({
   type = "WebApplication",
   name = "JsonInspect",
   description = "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly.",
-  url = process.env.NEXT_PUBLIC_SITE_URL || "https://jsoninspect.dev",
+  url = SITE_URL,
 }: StructuredDataProps) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://jsoninspect.dev";
+  const siteUrl = SITE_URL;
 
   const webApplicationSchema = {
     "@context": "https://schema.org",
@@ -38,7 +39,6 @@ export default function StructuredData({
       "Path Extractor",
       "Schema Generator",
       "100% Client-Side",
-      "No Data Collection",
     ],
     browserRequirements: "Requires JavaScript. Requires HTML5.",
     softwareVersion: "1.0.0",

@@ -4,11 +4,13 @@ import { Inter } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import CookieConsent from "@/components/analytics/CookieConsent";
 import StructuredData from "@/components/seo/StructuredData";
+import { SITE_URL } from "@/lib/siteUrl";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://jsoninspect.dev";
+const siteUrl = SITE_URL;
 const siteName = "JsonInspect";
 const siteDescription =
   "Free online JSON inspector and validator. Explore JSON structures, generate TypeScript types, compare JSON files, and extract paths instantly. 100% client-side, no data leaves your browser.";
@@ -115,6 +117,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <StructuredData />
         <GoogleAnalytics />
         <ThemeProvider>{children}</ThemeProvider>
+        <CookieConsent />
       </body>
     </html>
   );

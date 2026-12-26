@@ -40,7 +40,7 @@ Create a `.env.local` file in the root directory:
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 
 # Site URL (for canonical URLs, Open Graph, etc.)
-NEXT_PUBLIC_SITE_URL=https://jsoninspect.dev
+NEXT_PUBLIC_SITE_URL=https://jsoninspect.com
 ```
 
 ## 📝 Next Steps for Better SEO

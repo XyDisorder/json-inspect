@@ -1,37 +1,20 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, Suspense } from "react";
+import { GA_MEASUREMENT_ID, useAnalyticsConsent } from "@/lib/analyticsConsent";
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
-
-function GoogleAnalyticsInner() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    if (!GA_MEASUREMENT_ID) return;
-
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
-
-    // Track page view
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("config", GA_MEASUREMENT_ID, {
-        page_path: url,
-      });
-    }
-  }, [pathname, searchParams]);
-
-  return null;
-}
+/** 13 months, instead of Google's two-year default. */
+const COOKIE_MAX_AGE_SECONDS = 395 * 24 * 60 * 60;
 
 export default function GoogleAnalytics() {
+  const consent = useAnalyticsConsent();
 
-  if (!GA_MEASUREMENT_ID) {
+  if (!GA_MEASUREMENT_ID || consent !== "granted") {
     return null;
   }
 
+  // Do not set page_path: it sticks to the first page and mislabels later ones.
+  // In-app navigation is tracked by GA4 enhanced measurement ("browser history events").
   return (
     <>
       <Script
@@ -47,23 +30,14 @@ export default function GoogleAnalytics() {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
+              allow_google_signals: false,
+              allow_ad_personalization_signals: false,
+              cookie_expires: ${COOKIE_MAX_AGE_SECONDS},
+              cookie_update: false,
             });
           `,
         }}
       />
-      <Suspense fallback={null}>
-        <GoogleAnalyticsInner />
-      </Suspense>
     </>
   );
 }
-
-// Extend Window interface for TypeScript
-declare global {
-  interface Window {
-    dataLayer: any[];
-    gtag: (...args: any[]) => void;
-  }
-}
-

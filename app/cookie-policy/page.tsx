@@ -1,15 +1,16 @@
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
+import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Cookie policy for JsonInspect. JsonInspect does not use cookies for tracking. We only use browser localStorage for local data storage.",
-  keywords: ["JsonInspect cookies", "cookie policy", "no tracking cookies", "localStorage"],
+    "Cookie policy for JsonInspect. Analytics cookies are used only if you accept them. Your JSON stays in your browser.",
+  keywords: ["JsonInspect cookies", "cookie policy", "analytics cookies", "localStorage"],
   openGraph: {
     title: "Cookie Policy — JsonInspect",
-    description: "JsonInspect does not use cookies for tracking. We only use browser localStorage for local data storage.",
+    description: "Analytics cookies are used only if you accept them. Your JSON stays in your browser.",
     type: "website",
     url: "/cookie-policy",
   },
@@ -31,14 +32,14 @@ export default function CookiePolicyPage() {
 
         <header className="mb-8 space-y-2">
           <h1 className="text-3xl font-semibold text-white">Cookie Policy</h1>
-          <p className="text-sm text-slate-400">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+          <p className="text-sm text-slate-400">Last updated: December 26, 2026</p>
         </header>
 
         <div className="prose prose-invert max-w-none space-y-6 text-sm text-slate-300">
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-white">1. Introduction</h2>
             <p>
-              This Cookie Policy explains how JsonInspect uses cookies and similar technologies. JsonInspect is designed with privacy in mind and uses minimal tracking technologies.
+              This Cookie Policy explains how JsonInspect uses cookies and similar technologies. Analytics cookies are optional and are only set if you accept them.
             </p>
           </section>
 
@@ -50,38 +51,36 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">3. Cookies Used by JsonInspect</h2>
+            <h2 className="text-xl font-semibold text-white">3. What JsonInspect Stores</h2>
             <p>
-              <strong className="text-emerald-300">JsonInspect does not use cookies for tracking or analytics purposes.</strong>
-            </p>
-            <p>
-              However, JsonInspect uses browser localStorage (not cookies) to:
+              <strong className="text-emerald-300">No analytics cookie is set unless you accept.</strong> If you do, Google Analytics sets:
             </p>
             <ul className="ml-6 list-disc space-y-2">
-              <li>Save your JSON inputs locally on your device</li>
-              <li>Remember your preferences (such as panel layout mode)</li>
+              <li><strong>_ga</strong>: a random identifier that distinguishes visitors, kept for up to 13 months</li>
+              <li><strong>_ga_*</strong>: keeps track of the current visit, kept for up to 13 months</li>
             </ul>
             <p>
-              This data:
+              JsonInspect also uses browser localStorage (not cookies) to remember:
             </p>
             <ul className="ml-6 list-disc space-y-2">
-              <li>Is stored only on your device</li>
-              <li>Is never transmitted to any server</li>
-              <li>Can be cleared at any time through your browser settings</li>
+              <li>Your JSON inputs</li>
+              <li>Your light or dark theme</li>
+              <li>Your cookie choice, which we ask you to confirm again after six months</li>
             </ul>
+            <p>
+              This localStorage data stays on your device and is never transmitted to any server.
+            </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">4. Third-Party Cookies</h2>
+            <h2 className="text-xl font-semibold text-white">4. Third Parties</h2>
             <p>
-              JsonInspect does not use third-party cookies or tracking services. We do not integrate with:
+              Google Analytics is the only third-party tracking service we use, and only with your consent. We do not use advertising networks or social media tracking pixels. Our{" "}
+              <Link href="/privacy-policy" className="text-emerald-300 transition hover:text-emerald-200">
+                Privacy Policy
+              </Link>{" "}
+              explains what Google receives.
             </p>
-            <ul className="ml-6 list-disc space-y-2">
-              <li>Analytics services (Google Analytics, etc.)</li>
-              <li>Advertising networks</li>
-              <li>Social media tracking pixels</li>
-              <li>Any other third-party tracking technologies</li>
-            </ul>
           </section>
 
           <section className="space-y-3">
@@ -102,7 +101,11 @@ export default function CookiePolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-white">6. Managing Cookies and Local Storage</h2>
             <p>
-              You can manage or clear localStorage data at any time:
+              You can accept or refuse analytics cookies at any time:{" "}
+              <CookieSettingsButton className="text-emerald-300 underline transition hover:text-emerald-200" />
+            </p>
+            <p>
+              You can also manage or clear localStorage data in your browser:
             </p>
             <ul className="ml-6 list-disc space-y-2">
               <li>
@@ -116,7 +119,7 @@ export default function CookiePolicyPage() {
               </li>
             </ul>
             <p>
-              Clearing localStorage will remove your saved JSON inputs and preferences.
+              Clearing localStorage will remove your saved JSON inputs, theme, and cookie choice.
             </p>
           </section>
 

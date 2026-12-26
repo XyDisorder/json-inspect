@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -115,6 +116,7 @@ const Footer = () => {
               >
                 Cookie Policy
               </Link>
+              <CookieSettingsButton className="text-left text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300" />
             </nav>
           </div>
 
@@ -125,7 +127,7 @@ const Footer = () => {
               <p>
                 <span className="font-medium text-emerald-500 dark:text-emerald-300">✓ 100% Client-Side</span>
                 <br />
-                Your data never leaves your machine. No data is sent to any server.
+                Your JSON never leaves your machine. It is not sent to any server.
               </p>
               <p>
                 <span className="font-medium text-emerald-500 dark:text-emerald-300">✓ Open Source</span>
@@ -140,7 +142,7 @@ const Footer = () => {
         <div className="mt-8 border-t border-white/5 pt-8">
           <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 sm:flex-row">
             <p>
-              JsonInspect is a free and open source tool. Made with <span className="text-rose-500 dark:text-rose-400">❤️</span> No personal data is collected.
+              JsonInspect is a free and open source tool. Made with <span className="text-rose-500 dark:text-rose-400">❤️</span> Your JSON stays in your browser.
             </p>
             <div className="flex gap-4">
               <a
