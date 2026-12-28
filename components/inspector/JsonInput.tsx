@@ -1,30 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { JsonValue } from "@/lib/treeBuilder";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 
 type JsonInputProps = {
-  initialValue: string;
-  onJsonChange: (value: JsonValue) => void;
-  onTextChange?: (text: string) => void;
+  value: string;
+  error: string | null;
+  onChange: (text: string) => void;
+  onFormat: () => void;
 };
 
-const JsonInput = ({ initialValue, onJsonChange, onTextChange }: JsonInputProps) => {
-  const [value, setValue] = useState(initialValue);
-  const [error, setError] = useState<string | null>(null);
+const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
   const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const highlightRef = useRef<HTMLPreElement>(null);
   const fullscreenTextareaRef = useRef<HTMLTextAreaElement>(null);
   const fullscreenHighlightRef = useRef<HTMLPreElement>(null);
-
-  useEffect(() => {
-    setValue(initialValue);
-  }, [initialValue]);
 
   const search = useJsonSearch(value, textareaRef, highlightRef);
   const fullscreenSearch = useJsonSearch(value, fullscreenTextareaRef, fullscreenHighlightRef);
@@ -50,30 +44,10 @@ const JsonInput = ({ initialValue, onJsonChange, onTextChange }: JsonInputProps)
     }
   }, [isFullscreen]);
 
-  const handleValueChange = (nextValue: string) => {
-    setValue(nextValue);
-    onTextChange?.(nextValue);
-    try {
-      const parsed = JSON.parse(nextValue) as JsonValue;
-      setError(null);
-      onJsonChange(parsed);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid JSON");
-    }
-  };
-
   const handleFormat = () => {
-    try {
-      const parsed = JSON.parse(value) as JsonValue;
-      const formatted = JSON.stringify(parsed, null, 2);
-      setValue(formatted);
-      search.setMatchIndex(0);
-      fullscreenSearch.setMatchIndex(0);
-      setError(null);
-      onJsonChange(parsed);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid JSON");
-    }
+    onFormat();
+    search.setMatchIndex(0);
+    fullscreenSearch.setMatchIndex(0);
   };
 
   const renderTextarea = (
@@ -112,7 +86,7 @@ const JsonInput = ({ initialValue, onJsonChange, onTextChange }: JsonInputProps)
       <textarea
         ref={textareaRefToUse}
         value={value}
-        onChange={(event) => handleValueChange(event.target.value)}
+        onChange={(event) => onChange(event.target.value)}
         onScroll={(event) => {
           if (highlightRefToUse.current) {
             highlightRefToUse.current.scrollTop = event.currentTarget.scrollTop;

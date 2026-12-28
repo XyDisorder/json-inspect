@@ -1,92 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { JsonValue } from "@/lib/treeBuilder";
 import type { JsonDiff } from "@/lib/jsonCompare";
+import type { CompareSide } from "@/lib/useJsonComparison";
 import JsonCompareTextarea from "@/components/compare/JsonCompareTextarea";
 
 type JsonCompareInputProps = {
-  /** `value` is undefined when `text` is empty or not valid JSON; null is a JSON value. */
-  onLeftChange: (value: JsonValue | undefined, text: string) => void;
-  onRightChange: (value: JsonValue | undefined, text: string) => void;
-  diffs?: JsonDiff[];
-  initialLeftValue?: string;
-  initialRightValue?: string;
-  storageKeyLeft?: string;
-  storageKeyRight?: string;
+  left: CompareSide;
+  right: CompareSide;
+  diffs: JsonDiff[];
 };
 
-const JsonCompareInput = ({
-  onLeftChange,
-  onRightChange,
-  diffs = [],
-  initialLeftValue = "",
-  initialRightValue = "",
-  storageKeyLeft,
-  storageKeyRight,
-}: JsonCompareInputProps) => {
-  const [leftValue, setLeftValue] = useState(initialLeftValue);
-  const [rightValue, setRightValue] = useState(initialRightValue);
-  const [leftError, setLeftError] = useState<string | null>(null);
-  const [rightError, setRightError] = useState<string | null>(null);
+const JsonCompareInput = ({ left, right, diffs }: JsonCompareInputProps) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (initialLeftValue !== undefined) {
-      setLeftValue(initialLeftValue);
-    }
-  }, [initialLeftValue]);
-
-  useEffect(() => {
-    if (initialRightValue !== undefined) {
-      setRightValue(initialRightValue);
-    }
-  }, [initialRightValue]);
-
-  useEffect(() => {
-    if (storageKeyLeft && typeof window !== "undefined") {
-      if (leftValue) {
-        localStorage.setItem(storageKeyLeft, leftValue);
-      } else {
-        localStorage.removeItem(storageKeyLeft);
-      }
-    }
-  }, [leftValue, storageKeyLeft]);
-
-  useEffect(() => {
-    if (storageKeyRight && typeof window !== "undefined") {
-      if (rightValue) {
-        localStorage.setItem(storageKeyRight, rightValue);
-      } else {
-        localStorage.removeItem(storageKeyRight);
-      }
-    }
-  }, [rightValue, storageKeyRight]);
-
-  const formatJson = (value: string, setter: (v: string) => void, errorSetter: (e: string | null) => void) => {
-    try {
-      const parsed = JSON.parse(value) as JsonValue;
-      setter(JSON.stringify(parsed, null, 2));
-      errorSetter(null);
-    } catch (err) {
-      errorSetter(err instanceof Error ? err.message : "Invalid JSON");
-    }
-  };
-
-  const handleLeftFormat = () => formatJson(leftValue, setLeftValue, setLeftError);
-  const handleRightFormat = () => formatJson(rightValue, setRightValue, setRightError);
-
-  const handleLeftClear = () => {
-    setLeftValue("");
-    setLeftError(null);
-    onLeftChange(undefined, "");
-  };
-
-  const handleRightClear = () => {
-    setRightValue("");
-    setRightError(null);
-    onRightChange(undefined, "");
-  };
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -120,28 +46,20 @@ const JsonCompareInput = ({
 
         <div className="grid gap-6 lg:grid-cols-2">
           <JsonCompareTextarea
-            value={leftValue}
-            onChange={setLeftValue}
-            onJsonChange={onLeftChange}
+            side={left}
             diffs={diffs}
             isLeft={true}
             label="JSON LEFT"
             labelColor="text-emerald-300"
             placeholder='{"key": "value"}'
-            onFormat={handleLeftFormat}
-            onClear={handleLeftClear}
           />
           <JsonCompareTextarea
-            value={rightValue}
-            onChange={setRightValue}
-            onJsonChange={onRightChange}
+            side={right}
             diffs={diffs}
             isLeft={false}
             label="JSON RIGHT"
             labelColor="text-amber-300"
             placeholder='{"key": "value"}'
-            onFormat={handleRightFormat}
-            onClear={handleRightClear}
           />
         </div>
       </div>
@@ -164,31 +82,23 @@ const JsonCompareInput = ({
             <div className="grid h-full gap-4 lg:grid-cols-2">
                 <div className="h-full min-h-0">
                   <JsonCompareTextarea
-                    value={leftValue}
-                    onChange={setLeftValue}
-                    onJsonChange={onLeftChange}
+                    side={left}
                     diffs={diffs}
                     isLeft={true}
                     label="JSON LEFT"
                     labelColor="text-emerald-300"
                     placeholder='{"key": "value"}'
-                    onFormat={handleLeftFormat}
-                    onClear={handleLeftClear}
                     isFullscreen={true}
                   />
                 </div>
                 <div className="h-full min-h-0">
                   <JsonCompareTextarea
-                    value={rightValue}
-                    onChange={setRightValue}
-                    onJsonChange={onRightChange}
+                    side={right}
                     diffs={diffs}
                     isLeft={false}
                     label="JSON RIGHT"
                     labelColor="text-amber-300"
                     placeholder='{"key": "value"}'
-                    onFormat={handleRightFormat}
-                    onClear={handleRightClear}
                     isFullscreen={true}
                   />
                 </div>

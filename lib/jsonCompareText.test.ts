@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareJsonText } from "@/lib/jsonCompareText";
+import { compareJsonDocuments, compareJsonText } from "@/lib/jsonCompareText";
 import type { JsonValue } from "@/lib/treeBuilder";
 
 const format = (value: JsonValue): string => JSON.stringify(value, null, 2);
@@ -39,5 +39,21 @@ describe("compareJsonText", () => {
     expect(compareJsonText('[{"id":1}]', '[{"id":1,"id":2}]')).toEqual([
       { path: "root.0.id", type: "added", rightValue: "2" },
     ]);
+  });
+});
+
+describe("compareJsonDocuments", () => {
+  const compare = (left: string, right: string) =>
+    compareJsonDocuments(JSON.parse(left), JSON.parse(right), left, right);
+
+  it("reports nothing while a side has no JSON, but compares null", () => {
+    expect(compareJsonDocuments(undefined, 1, "", "1")).toEqual([]);
+    expect(compare("null", "0").map((diff) => diff.type)).toEqual(["modified"]);
+  });
+
+  it("reports each path once, with the value comparison first", () => {
+    const diffs = compare('{"a": 1, "b": 1}', '{"a": 2}');
+    expect(diffs.filter((diff) => diff.path === "a").map((diff) => diff.type)).toEqual(["modified"]);
+    expect(diffs.filter((diff) => diff.path === "b").map((diff) => diff.type)).toEqual(["removed"]);
   });
 });

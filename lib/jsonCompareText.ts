@@ -1,5 +1,6 @@
-import type { JsonDiff } from "@/lib/jsonCompare";
+import { compareJson, type JsonDiff } from "@/lib/jsonCompare";
 import { scanJsonText, type JsonTextEntry } from "@/lib/jsonTextScan";
+import type { JsonValue } from "@/lib/treeBuilder";
 
 const groupKeysByPath = (text: string): Map<string, JsonTextEntry[]> => {
   const byPath = new Map<string, JsonTextEntry[]>();
@@ -37,4 +38,20 @@ export const compareJsonText = (leftText: string, rightText: string): JsonDiff[]
         .map((entry): JsonDiff => ({ path, type: "added", rightValue: entry.value })),
     ];
   });
+};
+
+/**
+ * Every difference between two documents; none while either side has no JSON (undefined).
+ * The value comparison wins over the text one when both report the same path.
+ */
+export const compareJsonDocuments = (
+  leftJson: JsonValue | undefined,
+  rightJson: JsonValue | undefined,
+  leftText: string,
+  rightText: string,
+): JsonDiff[] => {
+  if (leftJson === undefined || rightJson === undefined) return [];
+  const valueDiffs = compareJson(leftJson, rightJson);
+  const valuePaths = new Set(valueDiffs.map((diff) => diff.path));
+  return [...valueDiffs, ...compareJsonText(leftText, rightText).filter((diff) => !valuePaths.has(diff.path))];
 };

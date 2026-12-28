@@ -1,25 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { JsonValue } from "@/lib/treeBuilder";
 import type { JsonDiff } from "@/lib/jsonCompare";
 import { useJsonCompareHighlight, type LineSegment } from "@/lib/useJsonCompareHighlight";
+import type { CompareSide } from "@/lib/useJsonComparison";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 
 type JsonCompareTextareaProps = {
-  value: string;
-  onChange: (value: string) => void;
-  onJsonChange: (value: JsonValue | undefined, text: string) => void;
+  side: CompareSide;
   diffs: JsonDiff[];
   isLeft: boolean;
   label: string;
   labelColor: string;
   placeholder?: string;
-  onFormat: () => void;
-  onClear: () => void;
-  storageKey?: string;
   isFullscreen?: boolean;
 };
 
@@ -37,44 +32,22 @@ const getHighlightColor = (type: JsonDiff["type"]) => {
 };
 
 const JsonCompareTextarea = ({
-  value,
-  onChange,
-  onJsonChange,
+  side,
   diffs,
   isLeft,
   label,
   labelColor,
   placeholder,
-  onFormat,
-  onClear,
   isFullscreen = false,
 }: JsonCompareTextareaProps) => {
-  const [error, setError] = useState<string | null>(null);
+  const { text: value, json, error, changeText, format, clear } = side;
   const [copied, setCopied] = useState(false);
-  const [parsedJson, setParsedJson] = useState<JsonValue | undefined>(undefined);
   const diffHighlightRef = useRef<HTMLPreElement>(null);
   const searchHighlightRef = useRef<HTMLPreElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const { highlightLines, segments } = useJsonCompareHighlight(value, diffs, isLeft, parsedJson);
+  const { highlightLines, segments } = useJsonCompareHighlight(value, diffs, isLeft, json);
   const search = useJsonSearch(value, textareaRef, searchHighlightRef);
-
-  // Check if JSON is valid on mount and when value changes
-  useEffect(() => {
-    if (!value) {
-      setError(null);
-      setParsedJson(undefined);
-      return;
-    }
-    try {
-      const parsed = JSON.parse(value) as JsonValue;
-      setError(null);
-      setParsedJson(parsed);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid JSON");
-      setParsedJson(undefined);
-    }
-  }, [value]);
 
   // Sync scroll between textarea and overlays
   useEffect(() => {
@@ -98,18 +71,6 @@ const JsonCompareTextarea = ({
     return () => textarea.removeEventListener("scroll", syncScroll);
   }, []);
 
-  const handleChange = (newValue: string) => {
-    onChange(newValue);
-    try {
-      const parsed = JSON.parse(newValue) as JsonValue;
-      setError(null);
-      onJsonChange(parsed, newValue);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid JSON");
-      onJsonChange(undefined, newValue);
-    }
-  };
-
   return (
     <div className={`space-y-4 ${isFullscreen ? "h-full flex flex-col" : ""}`}>
         <div className="flex items-center justify-between">
@@ -122,14 +83,14 @@ const JsonCompareTextarea = ({
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={onFormat}
+              onClick={format}
               className={`rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-600 dark:hover:text-emerald-200 shadow-sm dark:shadow-none`}
             >
               Format
             </button>
             <button
               type="button"
-              onClick={onClear}
+              onClick={clear}
               className="rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 transition hover:border-rose-500 hover:bg-rose-50 dark:hover:border-rose-300 dark:hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-200 shadow-sm dark:shadow-none"
             >
               Clear
@@ -167,7 +128,7 @@ const JsonCompareTextarea = ({
         <textarea
           ref={textareaRef}
           value={value}
-          onChange={(event) => handleChange(event.target.value)}
+          onChange={(event) => changeText(event.target.value)}
           onScroll={() => {
             if (diffHighlightRef.current && textareaRef.current) {
               diffHighlightRef.current.scrollTop = textareaRef.current.scrollTop;

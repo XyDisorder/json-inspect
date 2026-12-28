@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import JsonInput from "@/components/inspector/JsonInput";
 import JsonPaths from "@/components/inspector/JsonPaths";
 import JsonTree from "@/components/inspector/JsonTree";
@@ -11,32 +11,8 @@ import JsonCompare from "@/components/compare/JsonCompare";
 import JsonCompareInput from "@/components/compare/JsonCompareInput";
 import Footer from "@/components/ui/Footer";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { buildTree, type JsonValue } from "@/lib/treeBuilder";
-import { jsonToPaths } from "@/lib/jsonToPaths";
-import { jsonToSchema } from "@/lib/jsonToSchema";
-import { jsonToTs } from "@/lib/jsonToTs";
-import { compareJson } from "@/lib/jsonCompare";
-import { compareJsonText } from "@/lib/jsonCompareText";
-
-const defaultJson = {
-  name: "JsonInspect",
-  version: "1.0.0",
-  features: [
-    { title: "Tree View", status: "stable" },
-    { title: "Paths", status: "beta" },
-    { title: "Types", status: "beta" },
-  ],
-  meta: {
-    author: "DevTools",
-    tags: ["json", "inspector", "typescript"],
-    stats: {
-      nodes: 48,
-      paths: 48,
-    },
-  },
-} satisfies JsonValue;
-
-const defaultText = JSON.stringify(defaultJson, null, 2);
+import { useJsonComparison } from "@/lib/useJsonComparison";
+import { useJsonInspector } from "@/lib/useJsonInspector";
 
 const tabs = [
   { id: "tree", label: "Tree" },
@@ -45,118 +21,13 @@ const tabs = [
   { id: "schema", label: "Schema" },
 ];
 
-const STORAGE_KEYS = {
-  inspector: "fieldlens-inspector-json",
-  compareLeft: "fieldlens-compare-left-json",
-  compareRight: "fieldlens-compare-right-json",
-};
-
 const FieldLensPage = () => {
-  // Initialiser avec des valeurs par défaut pour éviter les problèmes d'hydratation
-  const [inspectorJsonText, setInspectorJsonText] = useState<string>(defaultText);
-  const [jsonValue, setJsonValue] = useState<JsonValue>(defaultJson);
-  const [jsonVersion, setJsonVersion] = useState(0);
+  const inspector = useJsonInspector();
+  const { left, right, diffs } = useJsonComparison();
   const [activeTab, setActiveTab] = useState<string>(tabs[0].id);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [panelMode, setPanelMode] = useState<"split" | "input" | "output">("split");
   const [compareMode, setCompareMode] = useState(false);
-  const [leftCompareText, setLeftCompareText] = useState<string>("");
-  const [rightCompareText, setRightCompareText] = useState<string>("");
-  const [leftCompareJson, setLeftCompareJson] = useState<JsonValue | undefined>(undefined);
-  const [rightCompareJson, setRightCompareJson] = useState<JsonValue | undefined>(undefined);
-  const [isMounted, setIsMounted] = useState(false);
-
-  // Charger depuis localStorage après le montage pour éviter les problèmes d'hydratation
-  useEffect(() => {
-    setIsMounted(true);
-    if (typeof window !== "undefined") {
-      // Charger inspector JSON
-      const savedInspector = localStorage.getItem(STORAGE_KEYS.inspector);
-      if (savedInspector) {
-        setInspectorJsonText(savedInspector);
-        try {
-          setJsonValue(JSON.parse(savedInspector) as JsonValue);
-        } catch {
-          // Ignore invalid JSON
-        }
-      }
-
-      // Charger compare JSON
-      const savedLeft = localStorage.getItem(STORAGE_KEYS.compareLeft);
-      if (savedLeft) {
-        setLeftCompareText(savedLeft);
-        try {
-          setLeftCompareJson(JSON.parse(savedLeft) as JsonValue);
-        } catch {
-          // Ignore invalid JSON
-        }
-      }
-
-      const savedRight = localStorage.getItem(STORAGE_KEYS.compareRight);
-      if (savedRight) {
-        setRightCompareText(savedRight);
-        try {
-          setRightCompareJson(JSON.parse(savedRight) as JsonValue);
-        } catch {
-          // Ignore invalid JSON
-        }
-      }
-    }
-  }, []);
-
-  const tree = useMemo(() => buildTree(jsonValue), [jsonValue]);
-  const paths = useMemo(() => jsonToPaths(jsonValue), [jsonValue]);
-  const tsTypes = useMemo(() => jsonToTs(jsonValue), [jsonValue]);
-  const schema = useMemo(() => jsonToSchema(jsonValue), [jsonValue]);
-  const compareDiffs = useMemo(() => {
-    if (leftCompareJson === undefined || rightCompareJson === undefined) return [];
-    const objectDiffs = compareJson(leftCompareJson, rightCompareJson);
-    // Also compare text to detect duplicate keys
-    const textDiffs = compareJsonText(leftCompareText, rightCompareText);
-    // Merge diffs, prioritizing object diffs for same paths
-    const objectPaths = new Set(objectDiffs.map((diff) => diff.path));
-    return [...objectDiffs, ...textDiffs.filter((diff) => !objectPaths.has(diff.path))];
-  }, [leftCompareJson, rightCompareJson, leftCompareText, rightCompareText]);
-  const handleInspectorTextChange = (text: string) => {
-    setInspectorJsonText(text);
-    if (typeof window !== "undefined") {
-      if (text) {
-        localStorage.setItem(STORAGE_KEYS.inspector, text);
-      } else {
-        localStorage.removeItem(STORAGE_KEYS.inspector);
-      }
-    }
-  };
-
-
-  const handleJsonChange = (value: JsonValue) => {
-    setJsonValue(value);
-    setJsonVersion((prev) => prev + 1);
-  };
-
-  const handleLeftCompareChange = (value: JsonValue | undefined, text: string) => {
-    setLeftCompareJson(value);
-    // Only update text if we have a valid JSON value
-    // Don't clear text when JSON is invalid (user is still typing)
-    if (value !== undefined) {
-      const jsonString = JSON.stringify(value, null, 2);
-      setLeftCompareText(jsonString);
-    } else if (!text) {
-      setLeftCompareText("");
-    }
-  };
-
-  const handleRightCompareChange = (value: JsonValue | undefined, text: string) => {
-    setRightCompareJson(value);
-    // Only update text if we have a valid JSON value
-    // Don't clear text when JSON is invalid (user is still typing)
-    if (value !== undefined) {
-      const jsonString = JSON.stringify(value, null, 2);
-      setRightCompareText(jsonString);
-    } else if (!text) {
-      setRightCompareText("");
-    }
-  };
 
   return (
     <main className="min-h-screen">
@@ -241,23 +112,15 @@ const FieldLensPage = () => {
         {compareMode ? (
           <section className="space-y-6">
             <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-surface-raised/80 p-6 shadow-sm dark:shadow-glow">
-              <JsonCompareInput
-                onLeftChange={handleLeftCompareChange}
-                onRightChange={handleRightCompareChange}
-                diffs={compareDiffs}
-                initialLeftValue={leftCompareText}
-                initialRightValue={rightCompareText}
-                storageKeyLeft={STORAGE_KEYS.compareLeft}
-                storageKeyRight={STORAGE_KEYS.compareRight}
-              />
+              <JsonCompareInput left={left} right={right} diffs={diffs} />
             </div>
-            {leftCompareJson !== undefined && rightCompareJson !== undefined && (
+            {left.json !== undefined && right.json !== undefined && (
               <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-surface-raised/80 p-6 shadow-sm dark:shadow-glow">
                 <div className="mb-4">
                   <p className="text-sm uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">DIFFERENCES</p>
                   <p className="text-xs text-slate-400">Visual comparison of the two JSON structures</p>
                 </div>
-                <JsonCompare leftJson={leftCompareJson} rightJson={rightCompareJson} />
+                <JsonCompare leftJson={left.json} rightJson={right.json} />
               </div>
             )}
           </section>
@@ -273,9 +136,10 @@ const FieldLensPage = () => {
               }`}
             >
               <JsonInput
-                initialValue={inspectorJsonText}
-                onJsonChange={handleJsonChange}
-                onTextChange={handleInspectorTextChange}
+                value={inspector.text}
+                error={inspector.error}
+                onChange={inspector.changeText}
+                onFormat={inspector.format}
               />
             </div>
 
@@ -299,11 +163,11 @@ const FieldLensPage = () => {
               </div>
               <div className="mt-6 min-h-[520px]">
                 {activeTab === "tree" && (
-                  <JsonTree key={jsonVersion} tree={tree} searchTerm={searchTerm} />
+                  <JsonTree key={inspector.version} tree={inspector.tree} searchTerm={searchTerm} />
                 )}
-                {activeTab === "paths" && <JsonPaths paths={paths} searchTerm={searchTerm} />}
-                {activeTab === "types" && <TsTypesView types={tsTypes} />}
-                {activeTab === "schema" && <SchemaView schema={schema} />}
+                {activeTab === "paths" && <JsonPaths paths={inspector.paths} searchTerm={searchTerm} />}
+                {activeTab === "types" && <TsTypesView types={inspector.tsTypes} />}
+                {activeTab === "schema" && <SchemaView schema={inspector.schema} />}
               </div>
             </div>
           </section>
