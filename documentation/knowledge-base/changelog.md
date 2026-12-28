@@ -4,6 +4,7 @@
 > `changelog-archive.md` (create it if missing).
 
 ## 2026-12-28
+- Compare: the Differences list shows duplicate keys with all their values; it now uses the same source as the highlighting.
 - Compare: a duplicate key is highlighted even when its final value is unchanged, and pasting one no longer drops it.
 - Accessibility: named text areas, announced validity, keyboard tabs, fullscreen as a modal dialog, states on toggles,
   readable contrast in both themes (legal and contact pages were almost invisible in light theme), landmarks and headings.

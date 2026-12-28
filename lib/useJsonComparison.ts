@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { editCompareDraft } from "@/lib/compareDraft";
-import { compareJsonDocuments } from "@/lib/jsonCompareText";
+import { compareJsonDocuments, listJsonDifferences } from "@/lib/jsonCompareText";
 import { validateJson } from "@/lib/jsonValidator";
 import { savedLeftText, savedRightText, useSavedText, type SavedText } from "@/lib/savedText";
 import type { JsonValue } from "@/lib/jsonValue";
@@ -52,5 +52,11 @@ export const useJsonComparison = () => {
     [left.json, right.json, left.text, right.text],
   );
 
-  return { left, right, diffs };
+  const differences = useMemo(
+    () => listJsonDifferences(left.json, right.json, left.text, right.text),
+    [left.json, right.json, left.text, right.text],
+  );
+
+  /** `diffs` colours the text areas; `differences` is the list shown to the reader. */
+  return { left, right, diffs, differences };
 };

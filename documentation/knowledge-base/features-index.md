@@ -21,9 +21,9 @@
 The nine found at adoption and in phase 2 slice 1 were fixed in slice 2, each with a test or a browser check.
 
 Duplicate keys, fixed 2026-12-28 with tests: a duplicate is highlighted even when its final value is unchanged, and pasting
-one no longer drops it. Two limits remain, because both rely on parsed values:
-- the Differences list does not mention duplicates;
-- the "Format" button still keeps only the last value.
+one no longer drops it. The Differences list shows it with all its values. Remaining limits:
+- the "Format" button still keeps only the last value;
+- when both sides repeat an object the same number of times, a change in an earlier copy is not reported.
 
 Fixed in slice 3: an invalid compare draft is now kept when switching modes, formatted inspector text is saved,
 and full or blocked storage no longer breaks typing.

@@ -72,6 +72,11 @@ for (const theme of THEMES) {
     }
     await expectNoViolations(page, "opposite filters");
 
+    await page.getByRole("textbox", { name: "Right JSON", exact: true }).fill('{"name":"Bob","name":"Ada"}');
+    await page.getByRole("button", { name: /^Added:/ }).click();
+    await expect(page.getByText("Duplicate key")).toBeVisible();
+    await expectNoViolations(page, "duplicate key");
+
     await page.getByRole("textbox", { name: "Left JSON", exact: true }).fill('{"name":');
     await expect(page.getByText("Error:")).toBeVisible();
     await expectNoViolations(page, "syntax error");

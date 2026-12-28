@@ -76,7 +76,7 @@ test("compare two documents and find them again after a reload", async ({ page }
   await expect(right).toHaveValue(/"age": 37/);
 });
 
-test("compare keeps a pasted duplicate key and highlights it", async ({ page }) => {
+test("compare keeps a pasted duplicate key, highlights it and lists it", async ({ page }) => {
   const right = page.getByRole("textbox", { name: "Right JSON", exact: true });
   const duplicated = '{\n  "id": 2,\n  "name": "Ada",\n  "id": 1\n}';
 
@@ -90,4 +90,9 @@ test("compare keeps a pasted duplicate key and highlights it", async ({ page }) 
 
   await expect(right).toHaveValue(duplicated);
   await expect(page.locator("mark")).toHaveText([/"id": 2/, /"id": 1/]);
+
+  const differences = page.getByRole("region", { name: "Differences" });
+  await expect(differences).toContainText("Duplicate key");
+  await expect(differences.locator("pre")).toHaveText(["1", "2\n1"]);
+  await expect(page.getByRole("button", { name: /^Added:\s*1$/ })).toBeVisible();
 });

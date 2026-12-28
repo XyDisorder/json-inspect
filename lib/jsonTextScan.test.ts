@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scanJsonText } from "@/lib/jsonTextScan";
+import { hasDuplicateKeys, scanJsonText } from "@/lib/jsonTextScan";
 
 const located = (text: string) => scanJsonText(text).map(({ path, lineIndex }) => [path, lineIndex]);
 
@@ -40,6 +40,12 @@ describe("scanJsonText", () => {
 
   it("keeps duplicate keys", () => {
     expect(located('{"id":1,\n"id":2}')).toEqual([["root", 0], ["id", 0], ["id", 1]]);
+  });
+
+  it("tells a repeated key from the same path written differently", () => {
+    expect(hasDuplicateKeys('{"a":{"id":1,"id":1}}')).toBe(true);
+    expect(hasDuplicateKeys('{"a.b":1,"a":{"b":1}}')).toBe(false);
+    expect(hasDuplicateKeys('[{"id":1},{"id":1}]')).toBe(false);
   });
 
   it("survives incomplete text", () => {

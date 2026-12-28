@@ -22,10 +22,11 @@ const JsonDiffItem = ({ diff, index }: JsonDiffItemProps) => {
     }
   };
 
-  const formatValue = (value: JsonValue | undefined): string => {
-    if (value === undefined) return "undefined";
-    return JSON.stringify(value, null, 2);
-  };
+  const formatValue = (value: JsonValue): string => JSON.stringify(value, null, 2);
+
+  const { duplicates } = diff;
+  const leftText = duplicates ? duplicates.left.join("\n") : diff.leftValue !== undefined && formatValue(diff.leftValue);
+  const rightText = duplicates ? duplicates.right.join("\n") : diff.rightValue !== undefined && formatValue(diff.rightValue);
 
   return (
     <div key={`${diff.path}-${index}`} className={`rounded-xl border p-3 text-sm ${getDiffColor(diff.type)}`}>
@@ -33,17 +34,22 @@ const JsonDiffItem = ({ diff, index }: JsonDiffItemProps) => {
         <span className="font-mono text-xs font-semibold text-gray-900 dark:text-white">{diff.path}</span>
         <span className="rounded-full border border-gray-300 dark:border-white/20 bg-white dark:bg-transparent px-2 py-0.5 text-xs uppercase tracking-wide text-gray-700 dark:text-white">{diff.type}</span>
       </div>
+      {duplicates && (
+        <p className="mb-2 text-xs text-gray-700 dark:text-slate-300">
+          Duplicate key: every value is shown, but JSON parsers usually keep only the last one.
+        </p>
+      )}
       <div className="grid gap-2 font-mono text-xs">
-        {diff.leftValue !== undefined && (
+        {leftText && (
           <div>
             <span className="text-gray-600 dark:text-slate-400">Left:</span>
-            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.leftValue)}</pre>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{leftText}</pre>
           </div>
         )}
-        {diff.rightValue !== undefined && (
+        {rightText && (
           <div>
             <span className="text-gray-600 dark:text-slate-400">Right:</span>
-            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.rightValue)}</pre>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{rightText}</pre>
           </div>
         )}
       </div>

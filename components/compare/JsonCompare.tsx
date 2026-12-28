@@ -1,25 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { JsonValue } from "@/lib/jsonValue";
-import { compareJson, type JsonDiff } from "@/lib/jsonCompare";
+import type { JsonDiff } from "@/lib/jsonCompare";
 import JsonCompareFilters from "@/components/compare/JsonCompareFilters";
 import JsonDiffItem from "@/components/compare/JsonDiffItem";
 
 type JsonCompareProps = {
-  leftJson: JsonValue;
-  rightJson: JsonValue;
+  diffs: JsonDiff[];
 };
 
-const JsonCompare = ({ leftJson, rightJson }: JsonCompareProps) => {
+const JsonCompare = ({ diffs }: JsonCompareProps) => {
   const [filters, setFilters] = useState<Record<JsonDiff["type"], boolean>>({
     added: true,
     removed: true,
     modified: true,
     unchanged: false,
   });
-
-  const diffs = useMemo(() => compareJson(leftJson, rightJson), [leftJson, rightJson]);
 
   const addedCount = diffs.filter((d) => d.type === "added").length;
   const removedCount = diffs.filter((d) => d.type === "removed").length;

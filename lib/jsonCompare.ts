@@ -7,6 +7,8 @@ export type JsonDiff = {
   type: DiffType;
   leftValue?: JsonValue;
   rightValue?: JsonValue;
+  /** Set when a side repeats this key: the text of each value, in order. JSON.parse keeps the last. */
+  duplicates?: { left: string[]; right: string[] };
 };
 
 const compareValues = (

@@ -6,11 +6,15 @@ export type JsonTextEntry = {
   /** Raw text of a primitive, or the opening bracket of a container. */
   value: string;
   kind: "root" | "key" | "item";
+  /** Set when the same object already has this key. */
+  repeated?: true;
 };
+
+type ObjectKey = Pick<JsonTextEntry, "path" | "lineIndex" | "repeated">;
 
 type Frame =
   | { kind: "array"; path: string; index: number }
-  | { kind: "object"; path: string; key: { path: string; lineIndex: number } | null };
+  | { kind: "object"; path: string; keys: Set<string>; key: ObjectKey | null };
 
 const TOKENS = /\n|"[^"\\]*(?:\\.[^"\\]*)*"|[{}[\],:]|[^\s{}[\],:"]+/g;
 
@@ -51,7 +55,7 @@ export const scanJsonText = (text: string): JsonTextEntry[] => {
     if (token === "\n") {
       lineIndex += 1;
     } else if (token === "{") {
-      stack.push({ kind: "object", path: addValue(token), key: null });
+      stack.push({ kind: "object", path: addValue(token), keys: new Set(), key: null });
     } else if (token === "[") {
       stack.push({ kind: "array", path: addValue(token), index: 0 });
     } else if (token === "}" || token === "]") {
@@ -62,7 +66,12 @@ export const scanJsonText = (text: string): JsonTextEntry[] => {
     } else if (token !== ":") {
       if (frame?.kind === "object" && !frame.key) {
         const key = decodeKey(token);
-        frame.key = { path: frame.path === "root" ? key : `${frame.path}.${key}`, lineIndex };
+        frame.key = {
+          path: frame.path === "root" ? key : `${frame.path}.${key}`,
+          lineIndex,
+          ...(frame.keys.has(key) && { repeated: true }),
+        };
+        frame.keys.add(key);
       } else {
         addValue(token);
       }
@@ -73,7 +82,4 @@ export const scanJsonText = (text: string): JsonTextEntry[] => {
 };
 
 /** True when an object repeats a key: parsing the text and writing it back would drop a value. */
-export const hasDuplicateKeys = (text: string): boolean => {
-  const paths = scanJsonText(text).flatMap(({ kind, path }) => (kind === "key" ? [path] : []));
-  return new Set(paths).size !== paths.length;
-};
+export const hasDuplicateKeys = (text: string): boolean => scanJsonText(text).some(({ repeated }) => repeated);

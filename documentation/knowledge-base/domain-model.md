@@ -18,11 +18,11 @@ No persisted entities. Everything is derived in memory from pasted JSON.
 
 ### JsonDiff
 - **Path:** `lib/jsonCompare.ts`
-- **Fields:** path, type (added / removed / modified / unchanged), leftValue?, rightValue?
+- **Fields:** path, type (added / removed / modified / unchanged), leftValue?, rightValue?, duplicates? (raw values of a repeated key, per side)
 
 ### JsonTextEntry
 - **Path:** `lib/jsonTextScan.ts`
-- **Fields:** path, lineIndex, value (raw text), kind (root / key / item)
+- **Fields:** path, lineIndex, value (raw text), kind (root / key / item), repeated?
 - **Role:** single source for path-to-line lookup and duplicate-key detection
 
 ## Path conventions
