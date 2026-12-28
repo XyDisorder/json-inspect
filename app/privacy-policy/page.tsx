@@ -23,32 +23,33 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
+    <>
     <main className="min-h-screen">
       <div className="mx-auto max-w-4xl px-6 py-12">
         <Link
           href="/fieldlens"
-          className="mb-8 inline-block text-sm text-emerald-300 transition hover:text-emerald-200"
+          className="mb-8 inline-block text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
         >
           ← Back to JsonInspect
         </Link>
 
         <header className="mb-8 space-y-2">
-          <h1 className="text-3xl font-semibold text-white">Privacy Policy</h1>
-          <p className="text-sm text-slate-400">Last updated: December 28, 2026</p>
+          <h1 className="text-3xl font-semibold text-gray-900 dark:text-white">Privacy Policy</h1>
+          <p className="text-sm text-gray-600 dark:text-slate-400">Last updated: December 28, 2026</p>
         </header>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-sm text-slate-300">
+        <div className="prose prose-invert max-w-none space-y-6 text-sm text-gray-700 dark:text-slate-300">
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">1. Introduction</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">1. Introduction</h2>
             <p>
               JsonInspect is committed to protecting your privacy. This Privacy Policy explains how we handle data when you use our service.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">2. Client-Side Processing</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">2. Client-Side Processing</h2>
             <p>
-              <strong className="text-emerald-300">Your JSON is processed 100% client-side.</strong> It is handled entirely in your web browser and is never transmitted to us or to any third party.
+              <strong className="text-emerald-700 dark:text-emerald-300">Your JSON is processed 100% client-side.</strong> It is handled entirely in your web browser and is never transmitted to us or to any third party.
             </p>
             <p>
               This means:
@@ -61,7 +62,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">3. Local Storage</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">3. Local Storage</h2>
             <p>
               JsonInspect uses browser localStorage to save your JSON inputs locally on your device. This feature:
             </p>
@@ -77,7 +78,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">4. Visit Statistics (Google Analytics)</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">4. Visit Statistics (Google Analytics)</h2>
             <p>
               With your consent, we use Google Analytics to count visits and understand which pages are used. It is not loaded unless you accept, and the site works the same if you refuse.
             </p>
@@ -96,7 +97,7 @@ export default function PrivacyPolicyPage() {
                 href="https://policies.google.com/technologies/partner-sites"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-300 transition hover:text-emerald-200"
+                className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200"
               >
                 how Google uses this information
               </a>
@@ -107,7 +108,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               You can change your choice at any time:{" "}
-              <CookieSettingsButton className="text-emerald-300 underline transition hover:text-emerald-200" />
+              <CookieSettingsButton className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200" />
             </p>
             <p>
               We do not require an account or ask for your email address.
@@ -115,14 +116,14 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">5. Hosting</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">5. Hosting</h2>
             <p>
               JsonInspect is hosted by Netlify, which may keep standard web server logs (IP addresses, access times) to operate and secure the service.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">6. Your Rights</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">6. Your Rights</h2>
             <p>
               Your saved JSON stays on your device, under your control. For visit statistics, you can withdraw consent at any time; this stops collection and deletes the analytics cookies from this browser.
             </p>
@@ -132,21 +133,21 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">7. Changes to This Policy</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">7. Changes to This Policy</h2>
             <p>
               We may update this Privacy Policy from time to time. The &quot;Last updated&quot; date at the top indicates when changes were made.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">8. Contact</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">8. Contact</h2>
             <p>
               If you have questions about this Privacy Policy, please open an issue on the{" "}
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-300 transition hover:text-emerald-200"
+                className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200"
               >
                 GitHub repository
               </a>
@@ -155,17 +156,18 @@ export default function PrivacyPolicyPage() {
           </section>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8">
+        <div className="mt-12 border-t border-gray-200 dark:border-white/10 pt-8">
           <Link
             href="/fieldlens"
-            className="text-sm text-emerald-300 transition hover:text-emerald-200"
+            className="text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
           >
             ← Back to JsonInspect
           </Link>
         </div>
       </div>
-      <Footer />
     </main>
+    <Footer />
+    </>
   );
 }
 

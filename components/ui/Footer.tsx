@@ -14,22 +14,22 @@ const Footer = () => {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* About */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-500 dark:text-emerald-300">JsonInspect</h3>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">JsonInspect</h2>
             <p className="text-xs text-gray-600 dark:text-slate-400">
               Developer tool to inspect, analyze and transform your JSON data instantly.
             </p>
-            <p className="text-xs text-gray-500 dark:text-slate-500">© {currentYear} JsonInspect. All rights reserved.</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400">© {currentYear} JsonInspect. All rights reserved.</p>
           </div>
 
           {/* GitHub Section - Prominent */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-500 dark:text-emerald-300">GitHub & Contact</h3>
-            <nav className="flex flex-col gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">GitHub & Contact</h2>
+            <nav aria-label="GitHub and contact" className="flex flex-col gap-2">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 <svg
                   className="h-4 w-4"
@@ -47,7 +47,7 @@ const Footer = () => {
               </a>
               <Link
                 href="/contact"
-                className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 <svg
                   className="h-4 w-4"
@@ -66,15 +66,15 @@ const Footer = () => {
                 <span>Contact</span>
               </Link>
             </nav>
-            <p className="text-xs text-gray-500 dark:text-slate-500">
-              Made with <span className="text-rose-500 dark:text-rose-400">❤️</span> by XyDisorder
+            <p className="text-xs text-gray-500 dark:text-slate-400">
+              Made with <span className="text-rose-600 dark:text-rose-400">❤️</span> by XyDisorder
             </p>
             <div className="flex items-center gap-2">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 px-2 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/20 hover:text-emerald-600 dark:hover:text-emerald-300 shadow-sm dark:shadow-none"
+                className="rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 px-2 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-sm dark:shadow-none"
               >
                 ⭐ Star
               </a>
@@ -82,7 +82,7 @@ const Footer = () => {
                 href={`${githubUrl}/fork`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 px-2 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/20 hover:text-emerald-600 dark:hover:text-emerald-300 shadow-sm dark:shadow-none"
+                className="rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 px-2 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-sm dark:shadow-none"
               >
                 🍴 Fork
               </a>
@@ -91,47 +91,47 @@ const Footer = () => {
 
           {/* Legal */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-800 dark:text-slate-300">Legal</h3>
-            <nav className="flex flex-col gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-800 dark:text-slate-300">Legal</h2>
+            <nav aria-label="Legal" className="flex flex-col gap-2">
               <Link
                 href="/legal-notice"
-                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 Legal Notice
               </Link>
               <Link
                 href="/privacy-policy"
-                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms-of-service"
-                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 Terms of Service
               </Link>
               <Link
                 href="/cookie-policy"
-                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 Cookie Policy
               </Link>
-              <CookieSettingsButton className="text-left text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300" />
+              <CookieSettingsButton className="text-left text-xs text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300" />
             </nav>
           </div>
 
           {/* Privacy & Security */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-800 dark:text-slate-300">Security</h3>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-800 dark:text-slate-300">Security</h2>
             <div className="space-y-2 text-xs text-gray-700 dark:text-slate-400">
               <p>
-                <span className="font-medium text-emerald-500 dark:text-emerald-300">✓ 100% Client-Side</span>
+                <span className="font-medium text-emerald-700 dark:text-emerald-300">✓ 100% Client-Side</span>
                 <br />
                 Your JSON never leaves your machine. It is not sent to any server.
               </p>
               <p>
-                <span className="font-medium text-emerald-500 dark:text-emerald-300">✓ Open Source</span>
+                <span className="font-medium text-emerald-700 dark:text-emerald-300">✓ Open Source</span>
                 <br />
                 Source code available and auditable.
               </p>
@@ -141,20 +141,20 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="mt-8 border-t border-white/5 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 text-xs text-gray-600 dark:text-slate-400 sm:flex-row">
             <p>
-              JsonInspect is a free and open source tool. Made with <span className="text-rose-500 dark:text-rose-400">❤️</span> Your JSON stays in your browser.
+              JsonInspect is a free and open source tool. Made with <span className="text-rose-600 dark:text-rose-400">❤️</span> Your JSON stays in your browser.
             </p>
             <div className="flex gap-4">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300"
+                className="font-medium text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300"
               >
                 GitHub
               </a>
-              <Link href="/contact" className="font-medium text-gray-700 dark:text-slate-400 transition hover:text-emerald-500 dark:hover:text-emerald-300">
+              <Link href="/contact" className="font-medium text-gray-700 dark:text-slate-400 transition hover:text-emerald-700 dark:hover:text-emerald-300">
                 Contact
               </Link>
             </div>

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { JsonDiff } from "@/lib/jsonCompare";
 import { useJsonCompareHighlight } from "@/lib/useJsonCompareHighlight";
 import type { CompareSide } from "@/lib/useJsonComparison";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
+import JsonStatus from "@/components/ui/JsonStatus";
 
 type JsonCompareTextareaProps = {
   side: CompareSide;
@@ -42,6 +43,8 @@ const JsonCompareTextarea = ({
 }: JsonCompareTextareaProps) => {
   const { text: value, json, error, changeText, format, clear } = side;
   const [copied, setCopied] = useState(false);
+  const errorId = useId();
+  const name = isLeft ? "Left JSON" : "Right JSON";
   const diffHighlightRef = useRef<HTMLPreElement>(null);
   const searchHighlightRef = useRef<HTMLPreElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -75,7 +78,7 @@ const JsonCompareTextarea = ({
     <div className={`space-y-4 ${isFullscreen ? "h-full flex flex-col" : ""}`}>
         <div className="flex items-center justify-between">
           <div>
-            <p className={`text-sm uppercase tracking-[0.2em] ${labelColor}`}>{label}</p>
+            <h2 className={`text-sm uppercase tracking-[0.2em] ${labelColor}`}>{label}</h2>
             {!isFullscreen && (
               <p className="text-xs text-gray-600 dark:text-slate-400">{isLeft ? "First JSON to compare" : "Second JSON to compare"}</p>
             )}
@@ -83,15 +86,17 @@ const JsonCompareTextarea = ({
           <div className="flex gap-2">
             <button
               type="button"
+              aria-label={`Format ${name}`}
               onClick={format}
-              className={`rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-600 dark:hover:text-emerald-200 shadow-sm dark:shadow-none`}
+              className={`rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-200 shadow-sm dark:shadow-none`}
             >
               Format
             </button>
             <button
               type="button"
+              aria-label={`Clear ${name}`}
               onClick={clear}
-              className="rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 transition hover:border-rose-500 hover:bg-rose-50 dark:hover:border-rose-300 dark:hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-200 shadow-sm dark:shadow-none"
+              className="rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 transition hover:border-rose-500 hover:bg-rose-50 dark:hover:border-rose-300 dark:hover:bg-rose-500/20 hover:text-rose-700 dark:hover:text-rose-200 shadow-sm dark:shadow-none"
             >
               Clear
             </button>
@@ -104,13 +109,13 @@ const JsonCompareTextarea = ({
           matchIndex={search.safeMatchIndex}
           onPrev={() => search.goToMatch(-1)}
           onNext={() => search.goToMatch(1)}
-          minimal={true}
+          compactLabel={`Search ${name}`}
         />
       <div className={`relative ${isFullscreen ? "flex-1 min-h-0" : ""}`}>
         <button
           type="button"
           title="Copy JSON"
-          aria-label="Copy JSON"
+          aria-label={copied ? "Copied" : `Copy ${name}`}
           onClick={async () => {
             if (typeof navigator === "undefined" || !navigator.clipboard) return;
             try {
@@ -121,12 +126,15 @@ const JsonCompareTextarea = ({
               console.error(err);
             }
           }}
-          className={`absolute right-4 top-4 z-20 rounded-full border border-gray-200 dark:border-white/15 bg-white dark:bg-black/40 px-2 py-1 text-xs text-gray-700 dark:text-slate-200 backdrop-blur transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-600 dark:hover:text-white shadow-sm dark:shadow-none`}
+          className={`absolute right-4 top-4 z-20 rounded-full border border-gray-200 dark:border-white/15 bg-white dark:bg-black/40 px-2 py-1 text-xs text-gray-700 dark:text-slate-200 backdrop-blur transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-white shadow-sm dark:shadow-none`}
         >
           {copied ? "✓" : "⧉"}
         </button>
         <textarea
           ref={textareaRef}
+          aria-label={name}
+          aria-invalid={error !== null}
+          aria-describedby={error ? errorId : undefined}
           value={value}
           onChange={(event) => changeText(event.target.value)}
           onScroll={() => {
@@ -187,11 +195,7 @@ const JsonCompareTextarea = ({
           </div>
         )}
       </div>
-      {error ? (
-        <p className="text-sm text-rose-300">Error: {error}</p>
-      ) : value ? (
-        <p className="text-xs text-slate-500">Valid JSON ✓</p>
-      ) : null}
+      <JsonStatus errorId={errorId} error={error} errorPrefix="Error" validText={value ? "Valid JSON ✓" : null} />
     </div>
   );
 };

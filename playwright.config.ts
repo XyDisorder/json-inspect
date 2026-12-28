@@ -5,6 +5,7 @@ const PORT = 3100;
 /** Tests the production build: run `pnpm e2e`, which builds first. */
 export default defineConfig({
   testDir: "e2e",
+  fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",
   use: {

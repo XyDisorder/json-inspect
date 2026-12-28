@@ -4,7 +4,7 @@
 > Read this INDEX first; keep docs in sync before done. Do not re-bootstrap.
 
 Stack: Next.js 16 App Router + TypeScript strict + Tailwind 3; client-only tool, no backend
-Current phase: none — phases 1 and 2 done and live; next work not chosen (see 00-roadmap.md)
+Current phase: none — phases 1 to 3 done; next work not chosen (see 00-roadmap.md)
 
 ## Knowledge base
 | File | What it covers | Open when |
@@ -21,6 +21,7 @@ Current phase: none — phases 1 and 2 done and live; next work not chosen (see 
 |---|---|
 | technical-plan/phase-01-security-and-accuracy.md | done |
 | technical-plan/phase-02-converge-clean-arch.md | done |
+| technical-plan/phase-03-accessibility.md | done |
 
 ## Product
 | File | What it covers | Open when |

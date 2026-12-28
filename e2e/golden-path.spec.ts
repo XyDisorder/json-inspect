@@ -22,7 +22,7 @@ test.afterEach(() => {
 
 test("paste JSON, explore every view, and find it again after a reload", async ({ page }) => {
   const text = '{"user":{"name":"Ada","tags":["x"]},"active":true}';
-  const input = page.locator("textarea");
+  const input = page.getByRole("textbox", { name: "JSON input" });
   const output = page.locator("pre");
 
   await fillUntil(input, text, page.getByText("2 keys", { exact: true }));
@@ -30,16 +30,16 @@ test("paste JSON, explore every view, and find it again after a reload", async (
 
   const userNode = page.getByTitle("root.user", { exact: true });
   await expect(userNode).toBeHidden();
-  await page.getByRole("button", { name: "Toggle node" }).click();
+  await page.getByRole("button", { name: "Toggle root" }).click();
   await expect(userNode).toBeVisible();
 
-  await page.getByRole("button", { name: "Paths", exact: true }).press("Enter");
+  await page.getByRole("tab", { name: "Paths", exact: true }).press("Enter");
   await expect(page.getByText("root.user.tags.0")).toBeVisible();
 
-  await page.getByRole("button", { name: "Schema", exact: true }).click();
+  await page.getByRole("tab", { name: "Schema", exact: true }).click();
   await expect(output).toContainText('"key": "active"');
 
-  await page.getByRole("button", { name: "Types", exact: true }).click();
+  await page.getByRole("tab", { name: "Types", exact: true }).click();
   await expect(output).toContainText("active: boolean;");
   await expect(output).toContainText("tags: Array<string>;");
 
@@ -53,8 +53,8 @@ test("paste JSON, explore every view, and find it again after a reload", async (
 });
 
 test("compare two documents and find them again after a reload", async ({ page }) => {
-  const left = page.locator("textarea").first();
-  const right = page.locator("textarea").last();
+  const left = page.getByRole("textbox", { name: "Left JSON", exact: true });
+  const right = page.getByRole("textbox", { name: "Right JSON", exact: true });
   const compare = page.getByRole("button", { name: "Compare", exact: true });
 
   await expect(async () => {

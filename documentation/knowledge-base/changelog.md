@@ -4,6 +4,9 @@
 > `changelog-archive.md` (create it if missing).
 
 ## 2026-12-28
+- Accessibility: named text areas, announced validity, keyboard tabs, fullscreen as a modal dialog, states on toggles,
+  readable contrast in both themes (legal and contact pages were almost invisible in light theme), landmarks and headings.
+  Fullscreen inspector now shows syntax errors; long values in the difference list wrap. axe and keyboard tests in CI.
 - Phase 1 closed: the owner found no secret variable in Netlify.
 - Phase 2 closed. Phase 1: owner checked Netlify deploys and Google; only the Netlify secret variables remain to check.
 - Shipjaw docs and `AGENTS.md` committed to the public repository, with the owner's agreement.

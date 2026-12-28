@@ -11,6 +11,7 @@
 | Search with previous / next | shipped | — | `lib/useJsonSearch.ts`, `components/ui/JsonSearchBar.tsx` |
 | Input saved between visits | shipped | — | `lib/savedText.ts` |
 | Light / dark theme | shipped | — | `components/ui/ThemeProvider.tsx`, `lib/savedText.ts` |
+| Keyboard and screen reader support, checked by axe | shipped | — | `e2e/accessibility.spec.ts`, `components/ui/FullscreenDialog.tsx`, `components/ui/JsonStatus.tsx`, `components/ui/Tabs.tsx` |
 | Legal and contact pages | shipped | — | `app/privacy-policy/page.tsx`, `app/cookie-policy/page.tsx` |
 | SEO metadata and share image | shipped | — | `lib/siteUrl.ts`, `app/layout.tsx`, `app/opengraph-image.tsx`, `components/seo/StructuredData.tsx` |
 | Analytics with opt-in consent | shipped | — | `lib/analyticsConsent.ts`, `components/analytics/GoogleAnalytics.tsx`, `components/analytics/CookieConsent.tsx`, `components/analytics/CookieSettingsButton.tsx` |

@@ -79,5 +79,5 @@ styles/
 | Shared JSON types live in a feature module; `isPlainObject` copied in 5 files | now defined once in `lib/jsonValue.ts` | P2 | done |
 | Unused modules | side-by-side diff view removed | P2 | done |
 | Component barrels that nothing imports | removed; import components by file | P2 | done |
-| JSON text areas have no accessible label; no axe check | `components/inspector/JsonInput.tsx`, `components/compare/JsonCompareTextarea.tsx` | P2 | open (not planned) |
+| JSON text areas had no accessible label; no axe check | `e2e/accessibility.spec.ts` | P2 | done |
 | Site URL fallback repeated | now defined once in `lib/siteUrl.ts` | P2 | done |

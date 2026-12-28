@@ -23,39 +23,40 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
+    <>
     <main className="min-h-screen">
       <div className="mx-auto max-w-4xl px-6 py-12">
         <Link
           href="/fieldlens"
-          className="mb-8 inline-block text-sm text-emerald-300 transition hover:text-emerald-200"
+          className="mb-8 inline-block text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
         >
           ← Back to JsonInspect
         </Link>
 
         <header className="mb-8 space-y-2">
-          <h1 className="text-3xl font-semibold text-white">Cookie Policy</h1>
-          <p className="text-sm text-slate-400">Last updated: December 26, 2026</p>
+          <h1 className="text-3xl font-semibold text-gray-900 dark:text-white">Cookie Policy</h1>
+          <p className="text-sm text-gray-600 dark:text-slate-400">Last updated: December 26, 2026</p>
         </header>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-sm text-slate-300">
+        <div className="prose prose-invert max-w-none space-y-6 text-sm text-gray-700 dark:text-slate-300">
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">1. Introduction</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">1. Introduction</h2>
             <p>
               This Cookie Policy explains how JsonInspect uses cookies and similar technologies. Analytics cookies are optional and are only set if you accept them.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">2. What Are Cookies?</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">2. What Are Cookies?</h2>
             <p>
               Cookies are small text files that are stored on your device when you visit a website. They are commonly used to remember your preferences and improve your browsing experience.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">3. What JsonInspect Stores</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">3. What JsonInspect Stores</h2>
             <p>
-              <strong className="text-emerald-300">No analytics cookie is set unless you accept.</strong> If you do, Google Analytics sets:
+              <strong className="text-emerald-700 dark:text-emerald-300">No analytics cookie is set unless you accept.</strong> If you do, Google Analytics sets:
             </p>
             <ul className="ml-6 list-disc space-y-2">
               <li><strong>_ga</strong>: a random identifier that distinguishes visitors, kept for up to 13 months</li>
@@ -75,10 +76,10 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">4. Third Parties</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">4. Third Parties</h2>
             <p>
               Google Analytics is the only third-party tracking service we use, and only with your consent. We do not use advertising networks or social media tracking pixels. Our{" "}
-              <Link href="/privacy-policy" className="text-emerald-300 transition hover:text-emerald-200">
+              <Link href="/privacy-policy" className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200">
                 Privacy Policy
               </Link>{" "}
               explains what Google receives.
@@ -86,7 +87,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">5. Hosting Platform Cookies</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">5. Hosting Platform Cookies</h2>
             <p>
               If JsonInspect is hosted on platforms like Vercel, Netlify, or similar services, these platforms may set essential cookies for:
             </p>
@@ -101,10 +102,10 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">6. Managing Cookies and Local Storage</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">6. Managing Cookies and Local Storage</h2>
             <p>
               You can accept or refuse analytics cookies at any time:{" "}
-              <CookieSettingsButton className="text-emerald-300 underline transition hover:text-emerald-200" />
+              <CookieSettingsButton className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200" />
             </p>
             <p>
               You can also manage or clear localStorage data in your browser:
@@ -126,21 +127,21 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">7. Changes to This Policy</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">7. Changes to This Policy</h2>
             <p>
               We may update this Cookie Policy from time to time. The &quot;Last updated&quot; date at the top indicates when changes were made.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-white">8. Contact</h2>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">8. Contact</h2>
             <p>
               If you have questions about this Cookie Policy, please open an issue on the{" "}
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-300 transition hover:text-emerald-200"
+                className="text-emerald-700 dark:text-emerald-300 underline transition hover:text-emerald-800 dark:hover:text-emerald-200"
               >
                 GitHub repository
               </a>
@@ -149,17 +150,18 @@ export default function CookiePolicyPage() {
           </section>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8">
+        <div className="mt-12 border-t border-gray-200 dark:border-white/10 pt-8">
           <Link
             href="/fieldlens"
-            className="text-sm text-emerald-300 transition hover:text-emerald-200"
+            className="text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
           >
             ← Back to JsonInspect
           </Link>
         </div>
       </div>
-      <Footer />
     </main>
+    <Footer />
+    </>
   );
 }
 

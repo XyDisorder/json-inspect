@@ -53,7 +53,8 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
             {hasChildren ? (
               <button
                 type="button"
-                aria-label="Toggle node"
+                aria-label={`Toggle ${node.key}`}
+                aria-expanded={!isCollapsed}
                 className="flex h-5 w-5 items-center justify-center rounded-md border border-gray-300 dark:border-white/20 text-xs text-gray-700 dark:text-white/80"
                 onClick={(event) => {
                   event.stopPropagation();
@@ -63,15 +64,15 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
                 {isCollapsed ? "+" : "-"}
               </button>
             ) : (
-              <span className="flex h-5 w-5 items-center justify-center text-gray-400 dark:text-slate-600">•</span>
+              <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center text-gray-400 dark:text-slate-600">•</span>
             )}
             <div className="flex flex-1 items-center justify-between gap-3 min-w-0">
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-gray-900 dark:text-slate-100 truncate">{node.key}</p>
-                <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-slate-500">{node.type}</p>
+                <p className="text-xs uppercase tracking-wide text-gray-600 dark:text-slate-400">{node.type}</p>
               </div>
               {node.type === "primitive" && (
-                <p className="text-xs text-emerald-600 dark:text-emerald-300 truncate max-w-xs" title={JSON.stringify(node.value)}>
+                <p className="text-xs text-emerald-700 dark:text-emerald-300 truncate max-w-xs" title={JSON.stringify(node.value)}>
                   {JSON.stringify(node.value)}
                 </p>
               )}
@@ -79,11 +80,11 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
                 <p className="text-xs text-blue-600 dark:text-sky-300 whitespace-nowrap">[{node.children.length} items]</p>
               )}
               {node.type === "object" && (
-                <p className="text-xs text-gray-500 dark:text-slate-400 whitespace-nowrap">{node.children.length} keys</p>
+                <p className="text-xs text-gray-600 dark:text-slate-400 whitespace-nowrap">{node.children.length} keys</p>
               )}
             </div>
           </div>
-          <p className="mt-1 text-xs text-gray-500 dark:text-slate-500 truncate" title={node.path}>
+          <p className="mt-1 text-xs text-gray-600 dark:text-slate-400 truncate" title={node.path}>
             {node.path}
           </p>
         </div>

@@ -36,14 +36,14 @@ const JsonDiffItem = ({ diff, index }: JsonDiffItemProps) => {
       <div className="grid gap-2 font-mono text-xs">
         {diff.leftValue !== undefined && (
           <div>
-            <span className="text-gray-600 dark:text-slate-500">Left:</span>
-            <pre className="mt-1 overflow-x-auto rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.leftValue)}</pre>
+            <span className="text-gray-600 dark:text-slate-400">Left:</span>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.leftValue)}</pre>
           </div>
         )}
         {diff.rightValue !== undefined && (
           <div>
-            <span className="text-gray-600 dark:text-slate-500">Right:</span>
-            <pre className="mt-1 overflow-x-auto rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.rightValue)}</pre>
+            <span className="text-gray-600 dark:text-slate-400">Right:</span>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{formatValue(diff.rightValue)}</pre>
           </div>
         )}
       </div>

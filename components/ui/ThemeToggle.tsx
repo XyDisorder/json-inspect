@@ -9,12 +9,12 @@ const ThemeToggle = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/30 text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 dark:border-white/10 bg-white dark:bg-black/30 text-gray-700 dark:text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-300"
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
       {theme === "dark" ? (
-        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -23,7 +23,7 @@ const ThemeToggle = () => {
           />
         </svg>
       ) : (
-        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

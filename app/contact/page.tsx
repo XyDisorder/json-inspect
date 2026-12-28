@@ -27,24 +27,25 @@ export default function ContactPage() {
   const newIssueUrl = `${githubUrl}/issues/new`;
 
   return (
+    <>
     <main className="min-h-screen">
       <div className="mx-auto max-w-4xl px-6 py-12">
         <Link
           href="/fieldlens"
-          className="mb-8 inline-block text-sm text-emerald-300 transition hover:text-emerald-200"
+          className="mb-8 inline-block text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
         >
           ← Back to JsonInspect
         </Link>
 
         <header className="mb-8 space-y-2">
-          <h1 className="text-3xl font-semibold text-white">Contact</h1>
-          <p className="text-sm text-slate-400">Get in touch with the JsonInspect team</p>
+          <h1 className="text-3xl font-semibold text-gray-900 dark:text-white">Contact</h1>
+          <p className="text-sm text-gray-600 dark:text-slate-400">Get in touch with the JsonInspect team</p>
         </header>
 
         <div className="space-y-8">
-          <section className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-4 text-xl font-semibold text-white">Contact the Developer</h2>
-            <p className="mb-4 text-sm text-slate-300">
+          <section className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Contact the Developer</h2>
+            <p className="mb-4 text-sm text-gray-700 dark:text-slate-300">
               Want to reach out directly? You can find me on GitHub or LinkedIn.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -52,7 +53,7 @@ export default function ContactPage() {
                 href="https://github.com/XyDisorder"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/30"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 text-sm font-medium text-emerald-800 dark:text-emerald-300 transition hover:bg-emerald-500/30"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -67,7 +68,7 @@ export default function ContactPage() {
                 href="https://www.linkedin.com/in/sarah-b-78159ba9/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-blue-500/50 bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-300 transition hover:bg-blue-500/30"
+                className="inline-flex items-center gap-2 rounded-full border border-blue-500/50 bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-800 dark:text-blue-300 transition hover:bg-blue-500/30"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -77,16 +78,16 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-4 text-xl font-semibold text-white">Report an Issue</h2>
-            <p className="mb-4 text-sm text-slate-300">
+          <section className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Report an Issue</h2>
+            <p className="mb-4 text-sm text-gray-700 dark:text-slate-300">
               Found a bug or have a feature request? Open an issue on GitHub to report it.
             </p>
             <a
               href={newIssueUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/30"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 text-sm font-medium text-emerald-800 dark:text-emerald-300 transition hover:bg-emerald-500/30"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -99,16 +100,16 @@ export default function ContactPage() {
             </a>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-4 text-xl font-semibold text-white">View Existing Issues</h2>
-            <p className="mb-4 text-sm text-slate-300">
+          <section className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">View Existing Issues</h2>
+            <p className="mb-4 text-sm text-gray-700 dark:text-slate-300">
               Check out existing issues, discussions, and feature requests on GitHub.
             </p>
             <a
               href={issuesUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/20 bg-white dark:bg-black/30 px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-800 dark:hover:text-emerald-300"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -121,37 +122,37 @@ export default function ContactPage() {
             </a>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-4 text-xl font-semibold text-white">Why GitHub Issues?</h2>
-            <div className="space-y-3 text-sm text-slate-300">
+          <section className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Why GitHub Issues?</h2>
+            <div className="space-y-3 text-sm text-gray-700 dark:text-slate-300">
               <p>
-                <strong className="text-emerald-300">✓ Secure:</strong> No backend required, no security vulnerabilities
+                <strong className="text-emerald-700 dark:text-emerald-300">✓ Secure:</strong> No backend required, no security vulnerabilities
               </p>
               <p>
-                <strong className="text-emerald-300">✓ Transparent:</strong> All discussions are public and searchable
+                <strong className="text-emerald-700 dark:text-emerald-300">✓ Transparent:</strong> All discussions are public and searchable
               </p>
               <p>
-                <strong className="text-emerald-300">✓ Trackable:</strong> Issues can be labeled, assigned, and tracked
+                <strong className="text-emerald-700 dark:text-emerald-300">✓ Trackable:</strong> Issues can be labeled, assigned, and tracked
               </p>
               <p>
-                <strong className="text-emerald-300">✓ Community:</strong> Others can contribute, comment, and help
+                <strong className="text-emerald-700 dark:text-emerald-300">✓ Community:</strong> Others can contribute, comment, and help
               </p>
               <p>
-                <strong className="text-emerald-300">✓ No Spam:</strong> GitHub&apos;s spam protection keeps discussions clean
+                <strong className="text-emerald-700 dark:text-emerald-300">✓ No Spam:</strong> GitHub&apos;s spam protection keeps discussions clean
               </p>
             </div>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-4 text-xl font-semibold text-white">Contribute</h2>
-            <p className="mb-4 text-sm text-slate-300">
+          <section className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">Contribute</h2>
+            <p className="mb-4 text-sm text-gray-700 dark:text-slate-300">
               JsonInspect is open source! Check out the repository to contribute code, suggest improvements, or fork the project.
             </p>
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/20 bg-white dark:bg-black/30 px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-800 dark:hover:text-emerald-300"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -165,17 +166,18 @@ export default function ContactPage() {
           </section>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8">
+        <div className="mt-12 border-t border-gray-200 dark:border-white/10 pt-8">
           <Link
             href="/fieldlens"
-            className="text-sm text-emerald-300 transition hover:text-emerald-200"
+            className="text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
           >
             ← Back to JsonInspect
           </Link>
         </div>
       </div>
-      <Footer />
     </main>
+    <Footer />
+    </>
   );
 }
 
