@@ -75,7 +75,9 @@ for (const theme of THEMES) {
     await page.getByRole("textbox", { name: "Right JSON", exact: true }).fill('{"name":"Bob","name":"Ada"}');
     await page.getByRole("button", { name: /^Added:/ }).click();
     await expect(page.getByText("Duplicate key")).toBeVisible();
-    await expectNoViolations(page, "duplicate key");
+    await page.getByRole("button", { name: "Format Right JSON" }).click();
+    await expect(page.getByRole("group", { name: "Confirm formatting" })).toBeVisible();
+    await expectNoViolations(page, "duplicate key and format warning");
 
     await page.getByRole("textbox", { name: "Left JSON", exact: true }).fill('{"name":');
     await expect(page.getByText("Error:")).toBeVisible();

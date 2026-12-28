@@ -4,9 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { JsonDiff } from "@/lib/jsonCompare";
 import { useJsonCompareHighlight } from "@/lib/useJsonCompareHighlight";
 import type { CompareSide } from "@/lib/useJsonComparison";
+import { useFormatWarning } from "@/lib/useFormatWarning";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
+import FormatWarning from "@/components/ui/FormatWarning";
 import JsonStatus from "@/components/ui/JsonStatus";
 
 type JsonCompareTextareaProps = {
@@ -50,6 +52,7 @@ const JsonCompareTextarea = ({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const { highlightLines, segments } = useJsonCompareHighlight(value, diffs, isLeft, json);
+  const formatWarning = useFormatWarning(value, json !== undefined, format);
   const search = useJsonSearch(value, textareaRef, searchHighlightRef);
 
   // Sync scroll between textarea and overlays
@@ -87,7 +90,7 @@ const JsonCompareTextarea = ({
             <button
               type="button"
               aria-label={`Format ${name}`}
-              onClick={format}
+              onClick={formatWarning.requestFormat}
               className={`rounded-full border border-gray-200 dark:border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-200 shadow-sm dark:shadow-none`}
             >
               Format
@@ -111,6 +114,7 @@ const JsonCompareTextarea = ({
           onNext={() => search.goToMatch(1)}
           compactLabel={`Search ${name}`}
         />
+        <FormatWarning warning={formatWarning} textareaRef={textareaRef} />
       <div className={`relative ${isFullscreen ? "flex-1 min-h-0" : ""}`}>
         <button
           type="button"

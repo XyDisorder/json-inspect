@@ -1,4 +1,4 @@
-import { hasDuplicateKeys } from "@/lib/jsonTextScan";
+import { listDuplicateKeys } from "@/lib/jsonTextScan";
 import { validateJson } from "@/lib/jsonValidator";
 
 export type CompareDraft = {
@@ -19,7 +19,7 @@ export const editCompareDraft = (nextText: string, formatted: string): CompareDr
   if (!valid) return { text: nextText, formatted };
 
   const nextFormatted = JSON.stringify(value, null, 2);
-  return nextFormatted === formatted || hasDuplicateKeys(nextText)
+  return nextFormatted === formatted || listDuplicateKeys(nextText).length > 0
     ? { text: nextText, formatted }
     : { text: nextFormatted, formatted: nextFormatted };
 };

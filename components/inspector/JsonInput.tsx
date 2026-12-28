@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useFormatWarning } from "@/lib/useFormatWarning";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 import FullscreenDialog from "@/components/ui/FullscreenDialog";
+import FormatWarning from "@/components/ui/FormatWarning";
 import JsonStatus from "@/components/ui/JsonStatus";
 
 type JsonInputProps = {
@@ -38,6 +40,7 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
     search.setMatchIndex(0);
     fullscreenSearch.setMatchIndex(0);
   };
+  const formatWarning = useFormatWarning(value, error === null, handleFormat);
 
   const renderTextarea = (
     textareaRefToUse: React.RefObject<HTMLTextAreaElement | null>,
@@ -110,7 +113,7 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
             <button
               type="button"
               className="rounded-full border border-gray-200 dark:border-white/20 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-200 shadow-sm dark:shadow-none"
-              onClick={handleFormat}
+              onClick={formatWarning.requestFormat}
             >
               Format JSON
             </button>
@@ -133,6 +136,7 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
           onPrev={() => search.goToMatch(-1)}
           onNext={() => search.goToMatch(1)}
         />
+        {!isFullscreen && <FormatWarning warning={formatWarning} textareaRef={textareaRef} />}
         {renderTextarea(textareaRef, highlightRef, search, false)}
         <JsonStatus errorId={errorId} error={error} errorPrefix="Syntax error" validText="Valid JSON ready" />
       </div>
@@ -155,7 +159,7 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
                 type="button"
                 title="Format JSON"
                 aria-label="Format JSON"
-                onClick={handleFormat}
+                onClick={formatWarning.requestFormat}
                 className="ml-auto rounded-full border border-gray-200 dark:border-white/20 bg-white dark:bg-black/40 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-700 dark:text-slate-200 transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-white shadow-sm dark:shadow-none whitespace-nowrap"
               >
                 Format JSON
@@ -163,6 +167,9 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
             </>
           }
         >
+          <div className="px-4 pt-4 empty:hidden">
+            <FormatWarning warning={formatWarning} textareaRef={fullscreenTextareaRef} />
+          </div>
           <div className="flex-1 min-h-0 overflow-hidden p-4">
             {renderTextarea(fullscreenTextareaRef, fullscreenHighlightRef, fullscreenSearch, true)}
           </div>

@@ -96,3 +96,44 @@ test("compare keeps a pasted duplicate key, highlights it and lists it", async (
   await expect(differences.locator("pre")).toHaveText(["1", "2\n1"]);
   await expect(page.getByRole("button", { name: /^Added:\s*1$/ })).toBeVisible();
 });
+
+test("Format asks before it removes duplicate keys", async ({ page }) => {
+  const duplicated = '{"id":2,"id":1}';
+  const formatted = '{\n  "id": 1\n}';
+  const input = page.getByRole("textbox", { name: "JSON input" });
+  const format = page.getByRole("button", { name: "Format JSON" });
+  const question = page.getByRole("group", { name: "Confirm formatting" });
+
+  await fillUntil(input, duplicated, page.getByText("1 keys", { exact: true }));
+  await format.click();
+  await expect(question).toContainText("duplicate keys: id.");
+  await expect(input).toHaveValue(duplicated);
+
+  await question.getByRole("button", { name: "Cancel" }).press("Enter");
+  await expect(question).toBeHidden();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue(duplicated);
+
+  await format.click();
+  await input.fill('{"id":2}');
+  await expect(question).toBeHidden();
+  await format.click();
+  await expect(input).toHaveValue('{\n  "id": 2\n}');
+
+  await input.fill(duplicated);
+  await page.getByRole("button", { name: "Fullscreen", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Format JSON" }).click();
+  await dialog.getByRole("button", { name: "Format anyway" }).click();
+  await expect(dialog.getByRole("textbox", { name: "JSON input" })).toHaveValue(formatted);
+  await page.keyboard.press("Escape");
+  await expect(input).toHaveValue(formatted);
+
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const left = page.getByRole("textbox", { name: "Left JSON", exact: true });
+  await left.fill(duplicated);
+  await page.getByRole("button", { name: "Format Left JSON" }).click();
+  await expect(left).toHaveValue(duplicated);
+  await question.getByRole("button", { name: "Format anyway" }).click();
+  await expect(left).toHaveValue(formatted);
+});
