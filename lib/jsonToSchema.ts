@@ -1,4 +1,4 @@
-import type { JsonValue } from "@/lib/treeBuilder";
+import { isPlainObject, type JsonPrimitive, type JsonValue } from "@/lib/jsonValue";
 
 export type SchemaNode = {
   key?: string;
@@ -6,12 +6,7 @@ export type SchemaNode = {
   children?: SchemaNode[];
 };
 
-const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const primitiveType = (
-  value: Exclude<JsonValue, JsonValue[] | { [key: string]: JsonValue }>,
-): SchemaNode["type"] => {
+const primitiveType = (value: JsonPrimitive): SchemaNode["type"] => {
   if (value === null) return "null";
   switch (typeof value) {
     case "string":
@@ -42,5 +37,5 @@ export const jsonToSchema = (value: JsonValue, key?: string): SchemaNode => {
     };
   }
 
-  return { key, type: primitiveType(value as Exclude<typeof value, JsonValue[] | { [key: string]: JsonValue }>) };
+  return { key, type: primitiveType(value) };
 };

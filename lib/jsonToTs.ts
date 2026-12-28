@@ -1,9 +1,4 @@
-import type { JsonValue } from "@/lib/treeBuilder";
-
-type JsonObject = { [key: string]: JsonValue };
-
-const isPlainObject = (value: JsonValue): value is JsonObject =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+import { isPlainObject, type JsonObject, type JsonValue } from "@/lib/jsonValue";
 
 const toPascalCase = (segments: string[]): string => {
   const collapsed = segments
@@ -89,7 +84,7 @@ const inferType = (samples: JsonValue[], path: string[], definitions: Definition
   });
 
   if (arrays.length > 0) {
-    const items = arrays.flat() as JsonValue[];
+    const items = arrays.flat();
     types.add(
       items.length === 0 ? "Array<never>" : `Array<${inferType(items, [...path, "Item"], definitions)}>`,
     );

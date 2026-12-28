@@ -1,5 +1,4 @@
-export type JsonPrimitive = string | number | boolean | null;
-export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
+import { isPlainObject, type JsonPrimitive, type JsonValue } from "@/lib/jsonValue";
 
 export type TreeNode = {
   key: string;
@@ -8,9 +7,6 @@ export type TreeNode = {
   value?: JsonPrimitive;
   children: TreeNode[];
 };
-
-const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 export const buildTree = (value: JsonValue, path = "root", key = "root"): TreeNode => {
 
@@ -38,7 +34,7 @@ export const buildTree = (value: JsonValue, path = "root", key = "root"): TreeNo
     key,
     path,
     type: "primitive",
-    value: value as JsonPrimitive,
+    value,
     children: [],
   };
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compareJson } from "@/lib/jsonCompare";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 import { getLineDiffTypes } from "@/lib/useJsonCompareHighlight";
 
 const highlight = (left: JsonValue, right: JsonValue) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { JsonDiff } from "@/lib/jsonCompare";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 type JsonDiffItemProps = {
   diff: JsonDiff;

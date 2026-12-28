@@ -1,7 +1,7 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { jsonToTs } from "@/lib/jsonToTs";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 /** Checks `const v: Root = <json>` with the real compiler: catches missing or wrong fields. */
 const typeErrors = (values: JsonValue[]): string[] => {

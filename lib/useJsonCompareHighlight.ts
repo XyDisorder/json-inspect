@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { JsonDiff } from "@/lib/jsonCompare";
 import { buildPathToLineMap } from "@/lib/jsonPathToLine";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 type LineSegment = {
   text: string;

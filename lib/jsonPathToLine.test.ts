@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { findLinesForPath } from "@/lib/jsonPathToLine";
-import type { JsonValue } from "@/lib/treeBuilder";
+import { buildPathToLineMap } from "@/lib/jsonPathToLine";
+import type { JsonValue } from "@/lib/jsonValue";
 
 const linesFor = (value: JsonValue, path: string): number[] =>
-  findLinesForPath(JSON.stringify(value, null, 2), path, value);
+  buildPathToLineMap(JSON.stringify(value, null, 2), value).get(path) ?? [];
 
-describe("findLinesForPath", () => {
+describe("buildPathToLineMap", () => {
   it("returns the zero-based line of a key", () => {
     expect(linesFor({ a: 1, b: 2 }, "b")).toEqual([2]);
     expect(linesFor({ user: { city: "Paris" } }, "user.city")).toEqual([2]);

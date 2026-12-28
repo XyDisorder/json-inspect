@@ -1,7 +1,4 @@
-import type { JsonValue } from "@/lib/treeBuilder";
-
-const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+import { isPlainObject, type JsonValue } from "@/lib/jsonValue";
 
 const collectPaths = (value: JsonValue, currentPath = "root"): string[] => {
   if (Array.isArray(value)) {

@@ -1,4 +1,4 @@
-import type { JsonValue } from "@/lib/treeBuilder";
+import { isPlainObject, type JsonValue } from "@/lib/jsonValue";
 
 export type DiffType = "added" | "removed" | "modified" | "unchanged";
 
@@ -8,9 +8,6 @@ export type JsonDiff = {
   leftValue?: JsonValue;
   rightValue?: JsonValue;
 };
-
-const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const compareValues = (
   left: JsonValue | undefined,

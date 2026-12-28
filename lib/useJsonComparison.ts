@@ -3,7 +3,7 @@ import { editCompareDraft } from "@/lib/compareDraft";
 import { compareJsonDocuments } from "@/lib/jsonCompareText";
 import { validateJson } from "@/lib/jsonValidator";
 import { savedLeftText, savedRightText, useSavedText, type SavedText } from "@/lib/savedText";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 export type CompareSide = {
   text: string;

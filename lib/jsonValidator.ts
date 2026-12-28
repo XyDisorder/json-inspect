@@ -1,4 +1,4 @@
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 export type ValidationResult = {
   valid: boolean;

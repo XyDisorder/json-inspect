@@ -1,5 +1,5 @@
 import { scanJsonText } from "@/lib/jsonTextScan";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 type PathToLineMap = Map<string, number[]>;
 
@@ -32,12 +32,3 @@ export const buildPathToLineMap = (
 
   return map;
 };
-
-/**
- * Finds the lines of one path. To look up several paths, build the map once instead.
- */
-export const findLinesForPath = (
-  jsonText: string,
-  path: string,
-  jsonValue: JsonValue | undefined,
-): number[] => buildPathToLineMap(jsonText, jsonValue).get(path) ?? [];

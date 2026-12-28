@@ -1,6 +1,6 @@
 import { compareJson, type JsonDiff } from "@/lib/jsonCompare";
 import { scanJsonText, type JsonTextEntry } from "@/lib/jsonTextScan";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 const groupKeysByPath = (text: string): Map<string, JsonTextEntry[]> => {
   const byPath = new Map<string, JsonTextEntry[]>();

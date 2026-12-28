@@ -3,8 +3,9 @@ import { jsonToPaths } from "@/lib/jsonToPaths";
 import { jsonToSchema } from "@/lib/jsonToSchema";
 import { jsonToTs } from "@/lib/jsonToTs";
 import { validateJson } from "@/lib/jsonValidator";
+import type { JsonValue } from "@/lib/jsonValue";
 import { savedInspectorText, useSavedText } from "@/lib/savedText";
-import { buildTree, type JsonValue } from "@/lib/treeBuilder";
+import { buildTree } from "@/lib/treeBuilder";
 
 const sampleJson = {
   name: "JsonInspect",

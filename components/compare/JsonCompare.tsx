@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 import { compareJson, type JsonDiff } from "@/lib/jsonCompare";
 import JsonCompareFilters from "@/components/compare/JsonCompareFilters";
 import JsonDiffItem from "@/components/compare/JsonDiffItem";

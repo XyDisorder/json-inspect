@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compareJsonDocuments, compareJsonText } from "@/lib/jsonCompareText";
-import type { JsonValue } from "@/lib/treeBuilder";
+import type { JsonValue } from "@/lib/jsonValue";
 
 const format = (value: JsonValue): string => JSON.stringify(value, null, 2);
 
