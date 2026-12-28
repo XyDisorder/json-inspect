@@ -55,7 +55,6 @@ export const metadata: Metadata = {
   // Title, description and image come from each page's Open Graph data.
   twitter: {
     card: "summary_large_image",
-    creator: "@jsoninspect",
   },
   robots: {
     index: true,

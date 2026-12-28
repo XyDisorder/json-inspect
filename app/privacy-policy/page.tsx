@@ -103,6 +103,9 @@ export default function PrivacyPolicyPage() {
               .
             </p>
             <p>
+              Google deletes data tied to that identifier no later than 14 months after your last visit. Overall statistics, which do not identify you, are kept longer.
+            </p>
+            <p>
               You can change your choice at any time:{" "}
               <CookieSettingsButton className="text-emerald-300 underline transition hover:text-emerald-200" />
             </p>
