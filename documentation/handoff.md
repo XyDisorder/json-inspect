@@ -10,7 +10,7 @@
 - "Format" asks before it removes duplicate keys (light self-check: additive; text without duplicates formats as before)
 
 ## Repo state
-- Work is on branch `feat/warn-before-format`; merging to `main` deploys it and needs the owner's go-ahead
+- Everything is live except branch `test/wait-for-dialog-close` (one flaky e2e test made reliable); merging needs the owner's go-ahead
 - Uncommitted, the owner's: one blank line in `lib/jsonValidator.ts`, root security notes
 - No known defect worth a phase; one rare compare limit in features-index.md
 

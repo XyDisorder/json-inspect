@@ -127,6 +127,7 @@ test("Format asks before it removes duplicate keys", async ({ page }) => {
   await dialog.getByRole("button", { name: "Format anyway" }).click();
   await expect(dialog.getByRole("textbox", { name: "JSON input" })).toHaveValue(formatted);
   await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
   await expect(input).toHaveValue(formatted);
 
   await page.getByRole("button", { name: "Compare", exact: true }).click();
