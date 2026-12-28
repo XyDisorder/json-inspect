@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createSavedText, savedInspectorText, savedLeftText, savedRightText } from "@/lib/savedText";
+import { createSavedText, savedInspectorText, savedLeftText, savedRightText, savedTheme } from "@/lib/savedText";
 
 describe("saved text", () => {
   let stored: Map<string, string>;
@@ -18,10 +18,12 @@ describe("saved text", () => {
     savedInspectorText.write("1");
     savedLeftText.write("2");
     savedRightText.write("3");
+    savedTheme.write("light");
     expect(Object.fromEntries(stored)).toEqual({
       "fieldlens-inspector-json": "1",
       "fieldlens-compare-left-json": "2",
       "fieldlens-compare-right-json": "3",
+      theme: "light",
     });
   });
 

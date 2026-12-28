@@ -22,22 +22,5 @@ export const validateJson = (text: string): ValidationResult => {
   }
 };
 
-export const formatJson = (text: string): ValidationResult => {
-  const validation = validateJson(text);
-  if (!validation.valid || !validation.value) {
-    return validation;
-  }
-
-  try {
-    const formatted = JSON.stringify(validation.value, null, 2);
-    return { valid: true, value: validation.value };
-  } catch (err) {
-    return {
-      valid: false,
-      error: err instanceof Error ? err.message : "Failed to format JSON",
-    };
-  }
-};
-
 
 

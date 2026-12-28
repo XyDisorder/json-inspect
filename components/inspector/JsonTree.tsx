@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useState } from "react";
 import type { TreeNode } from "@/lib/treeBuilder";
 
 type JsonTreeProps = {
@@ -8,38 +8,14 @@ type JsonTreeProps = {
   searchTerm?: string;
 };
 
-const collectAllPaths = (node: TreeNode): string[] => {
-  const paths: string[] = [];
-  if (node.children.length > 0) {
-    paths.push(node.path);
-    node.children.forEach((child) => {
-      paths.push(...collectAllPaths(child));
-    });
-  }
-  return paths;
-};
-
 const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
-  const allPaths = useMemo(() => collectAllPaths(tree), [tree]);
-  const initialCollapsed = useMemo(() => {
-    const state: Record<string, boolean> = {};
-    allPaths.forEach((path) => {
-      state[path] = true; // All nodes collapsed by default
-    });
-    return state;
-  }, [allPaths]);
-
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(initialCollapsed);
+  // Nodes start collapsed, including those of a document that arrives later.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [activePath, setActivePath] = useState<string>(tree.path);
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
-  // Reset collapsed state when tree changes
-  useEffect(() => {
-    setCollapsed(initialCollapsed);
-  }, [initialCollapsed]);
-
   const handleToggle = (path: string) => {
-    setCollapsed((prev) => ({ ...prev, [path]: !prev[path] }));
+    setExpanded((prev) => ({ ...prev, [path]: !prev[path] }));
   };
 
   const matchCache = new Map<string, boolean>();
@@ -60,7 +36,7 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
 
   const renderNode = (node: TreeNode, depth = 0) => {
     const hasChildren = node.children.length > 0;
-    const isCollapsed = collapsed[node.path];
+    const isCollapsed = !expanded[node.path];
     const isActive = node.path === activePath;
     const matchesSearch = normalizedSearch ? doesNodeMatch(node) : false;
 

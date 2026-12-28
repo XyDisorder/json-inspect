@@ -26,7 +26,8 @@ const JsonHighlightOverlay = ({ segments, highlightRef, matchRefs, isFullscreen 
           <mark
             key={`highlight-${segment.matchIndex}-${index}`}
             ref={(element) => {
-              if (segment.matchIndex !== null && element) {
+              // null when the mark is removed, so no stale element is kept.
+              if (segment.matchIndex !== null) {
                 matchRefs.current[segment.matchIndex] = element;
               }
             }}

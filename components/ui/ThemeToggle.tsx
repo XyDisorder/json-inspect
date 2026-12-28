@@ -3,16 +3,7 @@
 import { useTheme } from "./ThemeProvider";
 
 const ThemeToggle = () => {
-  let theme: "light" | "dark" = "dark";
-  let toggleTheme: () => void = () => {};
-
-  try {
-    const themeContext = useTheme();
-    theme = themeContext.theme;
-    toggleTheme = themeContext.toggleTheme;
-  } catch {
-    // ThemeProvider not mounted yet, use default
-  }
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <button

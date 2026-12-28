@@ -52,10 +52,11 @@ export const createSavedText = (storageKey: string): SavedText => {
   };
 };
 
-// Renaming a key loses the input users have saved.
+// Renaming a key loses what users have saved.
 export const savedInspectorText = createSavedText("fieldlens-inspector-json");
 export const savedLeftText = createSavedText("fieldlens-compare-left-json");
 export const savedRightText = createSavedText("fieldlens-compare-right-json");
+export const savedTheme = createSavedText("theme");
 
 /** Returns null while the server-rendered page is taking over, then the saved text. */
 export const useSavedText = ({ subscribe, read }: SavedText): string | null =>

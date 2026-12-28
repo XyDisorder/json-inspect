@@ -51,10 +51,6 @@ export const useJsonSearch = (
     });
   }, [normalizedSearch, text]);
 
-  useMemo(() => {
-    matchRefs.current = new Array(matchCount).fill(null);
-  }, [matchCount]);
-
   const selectMatch = useCallback(
     (index: number) => {
       if (!matchCount || !normalizedSearch) return;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { JsonDiff } from "@/lib/jsonCompare";
-import { useJsonCompareHighlight, type LineSegment } from "@/lib/useJsonCompareHighlight";
+import { useJsonCompareHighlight } from "@/lib/useJsonCompareHighlight";
 import type { CompareSide } from "@/lib/useJsonComparison";
 import { useJsonSearch } from "@/lib/useJsonSearch";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";

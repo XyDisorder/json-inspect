@@ -24,7 +24,7 @@ export default async function OpenGraphImage() {
           color: "white",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- next/image does not work in ImageResponse */}
+        {/* A plain <img>: next/image does not work in ImageResponse */}
         <img src={`data:image/png;base64,${icon}`} width={480} height={480} alt="" />
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ fontSize: 92 }}>JsonInspect</div>
