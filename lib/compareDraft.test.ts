@@ -18,6 +18,15 @@ describe("editCompareDraft", () => {
     expect(editCompareDraft(typed, formatted)).toEqual({ text: typed, formatted });
   });
 
+  it("keeps text with a duplicate key as typed, since reformatting would drop one", () => {
+    const typed = '{"a":1,"a":2}';
+    expect(editCompareDraft(typed, formatted)).toEqual({ text: typed, formatted });
+  });
+
+  it("reformats the same key used in different objects", () => {
+    expect(editCompareDraft('[{"a":1},{"a":1}]', "").text).toBe(JSON.stringify([{ a: 1 }, { a: 1 }], null, 2));
+  });
+
   it("empties completely", () => {
     expect(editCompareDraft("", formatted)).toEqual({ text: "", formatted: "" });
   });

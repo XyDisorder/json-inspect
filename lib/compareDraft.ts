@@ -1,3 +1,4 @@
+import { hasDuplicateKeys } from "@/lib/jsonTextScan";
 import { validateJson } from "@/lib/jsonValidator";
 
 export type CompareDraft = {
@@ -8,7 +9,8 @@ export type CompareDraft = {
 
 /**
  * Reformats valid JSON once its content changes. Spaces and line breaks alone are left as typed:
- * otherwise pressing Enter before adding a key would be undone at once.
+ * otherwise pressing Enter before adding a key would be undone at once. Text with a duplicate key
+ * is also left as typed, because reformatting would silently drop one of the values.
  */
 export const editCompareDraft = (nextText: string, formatted: string): CompareDraft => {
   if (!nextText) return { text: "", formatted: "" };
@@ -17,7 +19,7 @@ export const editCompareDraft = (nextText: string, formatted: string): CompareDr
   if (!valid) return { text: nextText, formatted };
 
   const nextFormatted = JSON.stringify(value, null, 2);
-  return nextFormatted === formatted
+  return nextFormatted === formatted || hasDuplicateKeys(nextText)
     ? { text: nextText, formatted }
     : { text: nextFormatted, formatted: nextFormatted };
 };

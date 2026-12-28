@@ -51,6 +51,17 @@ describe("compareJsonDocuments", () => {
     expect(compare("null", "0").map((diff) => diff.type)).toEqual(["modified"]);
   });
 
+  it("reports a duplicate key even when its final value is unchanged", () => {
+    expect(compare('{"id":1}', '{"id":2,"id":1}')).toEqual([{ path: "id", type: "added", rightValue: "1" }]);
+    expect(compare('{"a":{"id":1,"id":1}}', '{"a":{"id":1}}')).toEqual([
+      { path: "a.id", type: "removed", leftValue: "1" },
+    ]);
+  });
+
+  it("reports nothing new when both sides have the same duplicate", () => {
+    expect(compare('{"id":1,"id":1}', '{"id":1,"id":1}').map((diff) => diff.type)).toEqual(["unchanged"]);
+  });
+
   it("reports each path once, with the value comparison first", () => {
     const diffs = compare('{"a": 1, "b": 1}', '{"a": 2}');
     expect(diffs.filter((diff) => diff.path === "a").map((diff) => diff.type)).toEqual(["modified"]);

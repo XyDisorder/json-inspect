@@ -71,3 +71,9 @@ export const scanJsonText = (text: string): JsonTextEntry[] => {
 
   return entries;
 };
+
+/** True when an object repeats a key: parsing the text and writing it back would drop a value. */
+export const hasDuplicateKeys = (text: string): boolean => {
+  const paths = scanJsonText(text).flatMap(({ kind, path }) => (kind === "key" ? [path] : []));
+  return new Set(paths).size !== paths.length;
+};

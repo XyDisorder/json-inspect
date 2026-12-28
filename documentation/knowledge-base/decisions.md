@@ -6,7 +6,7 @@
 ## 2026-12-28 — Saved input has a single owner
 **Context:** page and editors each kept a copy of the text, so a stale copy could overwrite a saved draft.
 **Decision:** `lib/savedText.ts` owns the text (memory first, then localStorage); JSON, errors and diffs are derived. Tabs do not sync while the tool is open.
-**Constraint:** valid compare text is reformatted only when its content changes, otherwise Enter would be undone. Never rename the keys.
+**Constraint:** valid compare text is reformatted only when its content changes, otherwise Enter would be undone, and never automatically when it has a duplicate key, which would be lost. Never rename the keys.
 **Alternatives:** keep copies synced by effects (source of the bug); a state library (not needed for three texts).
 **Challenge:** full pass, phase 2 slice 3.
 **Status:** active

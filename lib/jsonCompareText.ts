@@ -42,7 +42,8 @@ export const compareJsonText = (leftText: string, rightText: string): JsonDiff[]
 
 /**
  * Every difference between two documents; none while either side has no JSON (undefined).
- * The value comparison wins over the text one when both report the same path.
+ * When both report the same path, a changed value wins over the text comparison, which wins over
+ * "unchanged": a duplicate key is a difference even if its final value is the same.
  */
 export const compareJsonDocuments = (
   leftJson: JsonValue | undefined,
@@ -52,6 +53,8 @@ export const compareJsonDocuments = (
 ): JsonDiff[] => {
   if (leftJson === undefined || rightJson === undefined) return [];
   const valueDiffs = compareJson(leftJson, rightJson);
-  const valuePaths = new Set(valueDiffs.map((diff) => diff.path));
-  return [...valueDiffs, ...compareJsonText(leftText, rightText).filter((diff) => !valuePaths.has(diff.path))];
+  const changedPaths = new Set(valueDiffs.filter((diff) => diff.type !== "unchanged").map((diff) => diff.path));
+  const textDiffs = compareJsonText(leftText, rightText).filter((diff) => !changedPaths.has(diff.path));
+  const textPaths = new Set(textDiffs.map((diff) => diff.path));
+  return [...valueDiffs.filter((diff) => !textPaths.has(diff.path)), ...textDiffs];
 };

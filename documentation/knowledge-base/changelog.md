@@ -4,6 +4,7 @@
 > `changelog-archive.md` (create it if missing).
 
 ## 2026-12-28
+- Compare: a duplicate key is highlighted even when its final value is unchanged, and pasting one no longer drops it.
 - Accessibility: named text areas, announced validity, keyboard tabs, fullscreen as a modal dialog, states on toggles,
   readable contrast in both themes (legal and contact pages were almost invisible in light theme), landmarks and headings.
   Fullscreen inspector now shows syntax errors; long values in the difference list wrap. axe and keyboard tests in CI.
