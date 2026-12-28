@@ -83,8 +83,8 @@ export const useJsonSearch = (
         textarea.scrollLeft = clampedLeft;
       }
 
-      if (wasTextareaFocused) {
-        const start = matches[index];
+      const start = matches[index];
+      if (wasTextareaFocused && start !== undefined) {
         const end = start + normalizedSearch.length;
         requestAnimationFrame(() => {
           if (textareaRef.current) {

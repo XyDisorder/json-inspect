@@ -43,7 +43,7 @@ describe("buildTree", () => {
   });
 
   it("keeps the full key when it contains a dot", () => {
-    expect(buildTree({ "a.b": 1 }).children[0].key).toBe("a.b");
+    expect(buildTree({ "a.b": 1 }).children[0]?.key).toBe("a.b");
   });
 
   it("keeps keys that are empty or named root", () => {

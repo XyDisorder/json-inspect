@@ -15,17 +15,14 @@ const compareValues = (
   path: string,
   diffs: JsonDiff[],
 ): void => {
-  // Both undefined/null
-  if (left === undefined && right === undefined) return;
-
   // Added
-  if (left === undefined && right !== undefined) {
-    diffs.push({ path, type: "added", rightValue: right });
+  if (left === undefined) {
+    if (right !== undefined) diffs.push({ path, type: "added", rightValue: right });
     return;
   }
 
   // Removed
-  if (left !== undefined && right === undefined) {
+  if (right === undefined) {
     diffs.push({ path, type: "removed", leftValue: left });
     return;
   }

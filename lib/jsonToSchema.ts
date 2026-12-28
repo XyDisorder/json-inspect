@@ -1,7 +1,7 @@
 import { isPlainObject, type JsonPrimitive, type JsonValue } from "@/lib/jsonValue";
 
 export type SchemaNode = {
-  key?: string;
+  key?: string | undefined;
   type: "object" | "array" | "string" | "number" | "boolean" | "null";
   children?: SchemaNode[];
 };

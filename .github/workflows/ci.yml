@@ -33,3 +33,5 @@ jobs:
       # The build comes before the type check: it generates next-env.d.ts and the route types.
       - run: pnpm build
       - run: pnpm typecheck
+      # Reuses the build above and the Chrome already installed on the runner.
+      - run: pnpm exec playwright test

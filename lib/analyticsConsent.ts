@@ -48,7 +48,7 @@ const deleteAnalyticsCookies = (): void => {
 
   document.cookie
     .split(";")
-    .map((cookie) => cookie.split("=")[0].trim())
+    .map((cookie) => (cookie.split("=")[0] ?? "").trim())
     .filter((name) => name === "_ga" || name.startsWith("_ga_"))
     .forEach((name) => {
       ["", ...domains].forEach((domain) => {

@@ -24,7 +24,7 @@ const tabs = [
 const FieldLensPage = () => {
   const inspector = useJsonInspector();
   const { left, right, diffs } = useJsonComparison();
-  const [activeTab, setActiveTab] = useState<string>(tabs[0].id);
+  const [activeTab, setActiveTab] = useState<string>("tree");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [panelMode, setPanelMode] = useState<"split" | "input" | "output">("split");
   const [compareMode, setCompareMode] = useState(false);

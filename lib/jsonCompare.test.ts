@@ -41,7 +41,7 @@ describe("compareJson", () => {
   });
 
   it("keeps the root prefix when the root is an array or a primitive", () => {
-    expect(compareJson([1], [2])[0].path).toBe("root.0");
-    expect(compareJson(1, 2)[0].path).toBe("root");
+    expect(compareJson([1], [2])[0]?.path).toBe("root.0");
+    expect(compareJson(1, 2)[0]?.path).toBe("root");
   });
 });

@@ -1,0 +1,77 @@
+import { expect, test, type Locator } from "@playwright/test";
+
+/** Retries until the page reacts: text typed before React takes over the page is lost. */
+const fillUntil = async (input: Locator, text: string, reaction: Locator) => {
+  await expect(async () => {
+    await input.fill(text);
+    await expect(reaction).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+};
+
+let pageErrors: Error[] = [];
+
+test.beforeEach(async ({ page }) => {
+  pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error));
+  await page.goto("/fieldlens");
+});
+
+test.afterEach(() => {
+  expect(pageErrors).toEqual([]);
+});
+
+test("paste JSON, explore every view, and find it again after a reload", async ({ page }) => {
+  const text = '{"user":{"name":"Ada","tags":["x"]},"active":true}';
+  const input = page.locator("textarea");
+  const output = page.locator("pre");
+
+  await fillUntil(input, text, page.getByText("2 keys", { exact: true }));
+  await expect(page.getByText("Valid JSON ready")).toBeVisible();
+
+  const userNode = page.getByTitle("root.user", { exact: true });
+  await expect(userNode).toBeHidden();
+  await page.getByRole("button", { name: "Toggle node" }).click();
+  await expect(userNode).toBeVisible();
+
+  await page.getByRole("button", { name: "Paths", exact: true }).press("Enter");
+  await expect(page.getByText("root.user.tags.0")).toBeVisible();
+
+  await page.getByRole("button", { name: "Schema", exact: true }).click();
+  await expect(output).toContainText('"key": "active"');
+
+  await page.getByRole("button", { name: "Types", exact: true }).click();
+  await expect(output).toContainText("active: boolean;");
+  await expect(output).toContainText("tags: Array<string>;");
+
+  await input.fill('{"user":');
+  await expect(page.getByText("Syntax error:")).toBeVisible();
+  await expect(output).toContainText("active: boolean;");
+
+  await input.fill(text);
+  await page.reload();
+  await expect(input).toHaveValue(text);
+});
+
+test("compare two documents and find them again after a reload", async ({ page }) => {
+  const left = page.locator("textarea").first();
+  const right = page.locator("textarea").last();
+  const compare = page.getByRole("button", { name: "Compare", exact: true });
+
+  await expect(async () => {
+    await compare.click();
+    await expect(page.getByText("JSON LEFT")).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+
+  await left.fill('{"name":"Ada","age":36,"old":true}');
+  await right.fill('{"name":"Ada","age":37,"new":true}');
+
+  await expect(page.getByRole("button", { name: /^Added:\s*1$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Removed:\s*1$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Modified:\s*1$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Unchanged:\s*1$/ })).toBeVisible();
+
+  await page.reload();
+  await compare.click();
+  await expect(left).toHaveValue(/"age": 36/);
+  await expect(right).toHaveValue(/"age": 37/);
+});
