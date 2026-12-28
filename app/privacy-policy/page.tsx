@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
 
         <header className="mb-8 space-y-2">
           <h1 className="text-3xl font-semibold text-white">Privacy Policy</h1>
-          <p className="text-sm text-slate-400">Last updated: December 26, 2026</p>
+          <p className="text-sm text-slate-400">Last updated: December 28, 2026</p>
         </header>
 
         <div className="prose prose-invert max-w-none space-y-6 text-sm text-slate-300">
