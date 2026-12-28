@@ -62,8 +62,8 @@ const FieldLensPage = () => {
   const [compareMode, setCompareMode] = useState(false);
   const [leftCompareText, setLeftCompareText] = useState<string>("");
   const [rightCompareText, setRightCompareText] = useState<string>("");
-  const [leftCompareJson, setLeftCompareJson] = useState<JsonValue | null>(null);
-  const [rightCompareJson, setRightCompareJson] = useState<JsonValue | null>(null);
+  const [leftCompareJson, setLeftCompareJson] = useState<JsonValue | undefined>(undefined);
+  const [rightCompareJson, setRightCompareJson] = useState<JsonValue | undefined>(undefined);
   const [isMounted, setIsMounted] = useState(false);
 
   // Charger depuis localStorage après le montage pour éviter les problèmes d'hydratation
@@ -109,20 +109,13 @@ const FieldLensPage = () => {
   const tsTypes = useMemo(() => jsonToTs(jsonValue), [jsonValue]);
   const schema = useMemo(() => jsonToSchema(jsonValue), [jsonValue]);
   const compareDiffs = useMemo(() => {
-    if (!leftCompareJson || !rightCompareJson) return [];
+    if (leftCompareJson === undefined || rightCompareJson === undefined) return [];
     const objectDiffs = compareJson(leftCompareJson, rightCompareJson);
     // Also compare text to detect duplicate keys
     const textDiffs = compareJsonText(leftCompareText, rightCompareText);
     // Merge diffs, prioritizing object diffs for same paths
-    const mergedDiffs = [...objectDiffs];
-    textDiffs.forEach((textDiff) => {
-      // Only add text diff if there's no object diff for the same path
-      const hasObjectDiff = objectDiffs.some((objDiff) => objDiff.path === textDiff.path);
-      if (!hasObjectDiff) {
-        mergedDiffs.push(textDiff);
-      }
-    });
-    return mergedDiffs;
+    const objectPaths = new Set(objectDiffs.map((diff) => diff.path));
+    return [...objectDiffs, ...textDiffs.filter((diff) => !objectPaths.has(diff.path))];
   }, [leftCompareJson, rightCompareJson, leftCompareText, rightCompareText]);
   const handleInspectorTextChange = (text: string) => {
     setInspectorJsonText(text);
@@ -141,23 +134,27 @@ const FieldLensPage = () => {
     setJsonVersion((prev) => prev + 1);
   };
 
-  const handleLeftCompareChange = (value: JsonValue | null) => {
+  const handleLeftCompareChange = (value: JsonValue | undefined, text: string) => {
     setLeftCompareJson(value);
     // Only update text if we have a valid JSON value
     // Don't clear text when JSON is invalid (user is still typing)
-    if (value) {
+    if (value !== undefined) {
       const jsonString = JSON.stringify(value, null, 2);
       setLeftCompareText(jsonString);
+    } else if (!text) {
+      setLeftCompareText("");
     }
   };
 
-  const handleRightCompareChange = (value: JsonValue | null) => {
+  const handleRightCompareChange = (value: JsonValue | undefined, text: string) => {
     setRightCompareJson(value);
     // Only update text if we have a valid JSON value
     // Don't clear text when JSON is invalid (user is still typing)
-    if (value) {
+    if (value !== undefined) {
       const jsonString = JSON.stringify(value, null, 2);
       setRightCompareText(jsonString);
+    } else if (!text) {
+      setRightCompareText("");
     }
   };
 
@@ -254,7 +251,7 @@ const FieldLensPage = () => {
                 storageKeyRight={STORAGE_KEYS.compareRight}
               />
             </div>
-            {leftCompareJson && rightCompareJson && (
+            {leftCompareJson !== undefined && rightCompareJson !== undefined && (
               <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-surface-raised/80 p-6 shadow-sm dark:shadow-glow">
                 <div className="mb-4">
                   <p className="text-sm uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">DIFFERENCES</p>

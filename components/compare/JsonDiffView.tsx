@@ -10,12 +10,12 @@ type JsonDiffViewProps = {
   leftJson: string;
   rightJson: string;
   diffs: JsonDiff[];
-  leftJsonValue?: JsonValue | null;
-  rightJsonValue?: JsonValue | null;
+  leftJsonValue?: JsonValue;
+  rightJsonValue?: JsonValue;
   isFullscreen?: boolean;
 };
 
-const JsonDiffView = ({ leftJson, rightJson, diffs, leftJsonValue = null, rightJsonValue = null, isFullscreen = false }: JsonDiffViewProps) => {
+const JsonDiffView = ({ leftJson, rightJson, diffs, leftJsonValue, rightJsonValue, isFullscreen = false }: JsonDiffViewProps) => {
   const leftScrollRef = useRef<HTMLDivElement>(null);
   const rightScrollRef = useRef<HTMLDivElement>(null);
 

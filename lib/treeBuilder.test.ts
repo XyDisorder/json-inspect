@@ -42,8 +42,14 @@ describe("buildTree", () => {
     expect(buildTree([])).toMatchObject({ type: "array", children: [] });
   });
 
-  // Known defect: fix, then turn it.fails into it.
-  it.fails("keeps the full key when it contains a dot", () => {
+  it("keeps the full key when it contains a dot", () => {
     expect(buildTree({ "a.b": 1 }).children[0].key).toBe("a.b");
+  });
+
+  it("keeps keys that are empty or named root", () => {
+    expect(buildTree({ "": 1, root: 2 }).children.map(({ key, path }) => [key, path])).toEqual([
+      ["", "root."],
+      ["root", "root.root"],
+    ]);
   });
 });

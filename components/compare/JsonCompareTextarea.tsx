@@ -11,7 +11,7 @@ import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 type JsonCompareTextareaProps = {
   value: string;
   onChange: (value: string) => void;
-  onJsonChange: (value: JsonValue | null) => void;
+  onJsonChange: (value: JsonValue | undefined, text: string) => void;
   diffs: JsonDiff[];
   isLeft: boolean;
   label: string;
@@ -51,7 +51,7 @@ const JsonCompareTextarea = ({
 }: JsonCompareTextareaProps) => {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [parsedJson, setParsedJson] = useState<JsonValue | null>(null);
+  const [parsedJson, setParsedJson] = useState<JsonValue | undefined>(undefined);
   const diffHighlightRef = useRef<HTMLPreElement>(null);
   const searchHighlightRef = useRef<HTMLPreElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -63,7 +63,7 @@ const JsonCompareTextarea = ({
   useEffect(() => {
     if (!value) {
       setError(null);
-      setParsedJson(null);
+      setParsedJson(undefined);
       return;
     }
     try {
@@ -72,7 +72,7 @@ const JsonCompareTextarea = ({
       setParsedJson(parsed);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid JSON");
-      setParsedJson(null);
+      setParsedJson(undefined);
     }
   }, [value]);
 
@@ -103,10 +103,10 @@ const JsonCompareTextarea = ({
     try {
       const parsed = JSON.parse(newValue) as JsonValue;
       setError(null);
-      onJsonChange(parsed);
+      onJsonChange(parsed, newValue);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid JSON");
-      onJsonChange(null);
+      onJsonChange(undefined, newValue);
     }
   };
 

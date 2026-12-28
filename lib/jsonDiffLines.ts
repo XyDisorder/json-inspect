@@ -19,8 +19,8 @@ export const computeLineDiffs = (
   leftJson: string,
   rightJson: string,
   diffs: JsonDiff[],
-  leftJsonValue: JsonValue | null,
-  rightJsonValue: JsonValue | null,
+  leftJsonValue: JsonValue | undefined,
+  rightJsonValue: JsonValue | undefined,
 ): LineDiff[] => {
   if (!leftJson && !rightJson) return [];
   if (!leftJson) {

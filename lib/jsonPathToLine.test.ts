@@ -19,12 +19,11 @@ describe("findLinesForPath", () => {
     expect(linesFor({ a: 1 }, "missing")).toEqual([]);
   });
 
-  // Known defects: fix one, then turn its it.fails into it.
-  it.fails("finds number items of an array", () => {
+  it("finds number items of an array", () => {
     expect(linesFor({ list: [10, 20] }, "list.1")).toEqual([3]);
   });
 
-  it.fails("finds keys of objects inside an array", () => {
+  it("finds keys of objects inside an array", () => {
     expect(linesFor({ items: [{ id: 1 }] }, "items.0.id")).toEqual([3]);
   });
 });

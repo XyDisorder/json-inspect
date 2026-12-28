@@ -6,8 +6,9 @@ import type { JsonDiff } from "@/lib/jsonCompare";
 import JsonCompareTextarea from "@/components/compare/JsonCompareTextarea";
 
 type JsonCompareInputProps = {
-  onLeftChange: (value: JsonValue | null) => void;
-  onRightChange: (value: JsonValue | null) => void;
+  /** `value` is undefined when `text` is empty or not valid JSON; null is a JSON value. */
+  onLeftChange: (value: JsonValue | undefined, text: string) => void;
+  onRightChange: (value: JsonValue | undefined, text: string) => void;
   diffs?: JsonDiff[];
   initialLeftValue?: string;
   initialRightValue?: string;
@@ -78,13 +79,13 @@ const JsonCompareInput = ({
   const handleLeftClear = () => {
     setLeftValue("");
     setLeftError(null);
-    onLeftChange(null);
+    onLeftChange(undefined, "");
   };
 
   const handleRightClear = () => {
     setRightValue("");
     setRightError(null);
-    onRightChange(null);
+    onRightChange(undefined, "");
   };
 
   useEffect(() => {

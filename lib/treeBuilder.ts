@@ -12,33 +12,31 @@ export type TreeNode = {
 const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-export const buildTree = (value: JsonValue, path = ""): TreeNode => {
-  const normalizedPath = path === "" ? "root" : path;
-  const key = normalizedPath === "root" ? "root" : normalizedPath.split(".").pop() ?? "root";
+export const buildTree = (value: JsonValue, path = "root", key = "root"): TreeNode => {
 
   if (Array.isArray(value)) {
     return {
       key,
-      path: normalizedPath,
+      path,
       type: "array",
-      children: value.map((item, index) => buildTree(item, `${normalizedPath}.${index}`)),
+      children: value.map((item, index) => buildTree(item, `${path}.${index}`, String(index))),
     };
   }
 
   if (isPlainObject(value)) {
     return {
       key,
-      path: normalizedPath,
+      path,
       type: "object",
       children: Object.entries(value).map(([childKey, childValue]) =>
-        buildTree(childValue, `${normalizedPath}.${childKey}`),
+        buildTree(childValue, `${path}.${childKey}`, childKey),
       ),
     };
   }
 
   return {
     key,
-    path: normalizedPath,
+    path,
     type: "primitive",
     value: value as JsonPrimitive,
     children: [],

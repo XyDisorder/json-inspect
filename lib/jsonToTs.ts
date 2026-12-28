@@ -1,6 +1,8 @@
 import type { JsonValue } from "@/lib/treeBuilder";
 
-const isPlainObject = (value: JsonValue): value is { [key: string]: JsonValue } =>
+type JsonObject = { [key: string]: JsonValue };
+
+const isPlainObject = (value: JsonValue): value is JsonObject =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 const toPascalCase = (segments: string[]): string => {
@@ -18,77 +20,95 @@ const toPascalCase = (segments: string[]): string => {
   return /^[A-Za-z_]/.test(fallback.charAt(0)) ? fallback : `Type${fallback}`;
 };
 
+const IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$]*$/u;
+
+const toPropertyName = (key: string): string => (IDENTIFIER.test(key) ? key : JSON.stringify(key));
+
 type DefinitionMap = Map<string, string>;
 
+/** Different paths can give the same name (`a-b` and `aB`): number the later ones. */
+const reserveTypeName = (path: string[], definitions: DefinitionMap): string => {
+  const base = toPascalCase(path);
+  let name = base;
+  for (let suffix = 2; definitions.has(name); suffix += 1) {
+    name = `${base}${suffix}`;
+  }
+  definitions.set(name, "");
+  return name;
+};
+
+/** Describes objects found at the same place as one type; a key missing from some is optional. */
 const buildObjectDefinition = (
-  value: { [key: string]: JsonValue },
+  objects: JsonObject[],
   path: string[],
   definitions: DefinitionMap,
 ): string => {
-  const typeName = toPascalCase(path);
+  const typeName = path.length === 1 ? "Root" : reserveTypeName(path, definitions);
+  const samplesByKey = new Map<string, JsonValue[]>();
 
-  if (definitions.has(typeName)) {
-    return typeName;
-  }
+  objects.forEach((object) => {
+    Object.entries(object).forEach(([key, child]) => {
+      const samples = samplesByKey.get(key);
+      if (samples) {
+        samples.push(child);
+      } else {
+        samplesByKey.set(key, [child]);
+      }
+    });
+  });
 
-  const entries = Object.entries(value);
-
-  if (entries.length === 0) {
+  if (samplesByKey.size === 0) {
     definitions.set(typeName, `type ${typeName} = Record<string, never>;`);
     return typeName;
   }
 
-  const fields = entries
-    .map(([key, child]) => `  ${key}: ${inferType(child, [...path, key], definitions)};`)
-    .join("\n");
+  const fields = Array.from(samplesByKey, ([key, samples]) => {
+    const optional = samples.length < objects.length ? "?" : "";
+    return `  ${toPropertyName(key)}${optional}: ${inferType(samples, [...path, key], definitions)};`;
+  }).join("\n");
 
   definitions.set(typeName, `type ${typeName} = {\n${fields}\n};`);
 
   return typeName;
 };
 
-const inferPrimitive = (value: Exclude<JsonValue, JsonValue[] | { [key: string]: JsonValue }>): string => {
-  if (value === null) return "null";
-  switch (typeof value) {
-    case "string":
-      return "string";
-    case "number":
-      return "number";
-    case "boolean":
-      return "boolean";
-    default:
-      return "never";
-  }
-};
+/** Infers one type covering every sample value found at the same place in the JSON. */
+const inferType = (samples: JsonValue[], path: string[], definitions: DefinitionMap): string => {
+  const types = new Set<string>();
+  const arrays: JsonValue[][] = [];
+  const objects: JsonObject[] = [];
 
-const inferType = (value: JsonValue, path: string[], definitions: DefinitionMap): string => {
-  if (Array.isArray(value)) {
-    if (value.length === 0) {
-      return "Array<never>";
+  samples.forEach((sample) => {
+    if (Array.isArray(sample)) {
+      arrays.push(sample);
+    } else if (isPlainObject(sample)) {
+      objects.push(sample);
+    } else {
+      types.add(sample === null ? "null" : typeof sample);
     }
+  });
 
-    const childTypes = Array.from(
-      new Set(value.map((item) => inferType(item, [...path, "Item"], definitions))),
-    ).sort();
-
-    return `Array<${childTypes.join(" | ")}>`;
+  if (arrays.length > 0) {
+    const items = arrays.flat() as JsonValue[];
+    types.add(
+      items.length === 0 ? "Array<never>" : `Array<${inferType(items, [...path, "Item"], definitions)}>`,
+    );
   }
 
-  if (isPlainObject(value)) {
-    return buildObjectDefinition(value, path, definitions);
+  if (objects.length > 0) {
+    types.add(buildObjectDefinition(objects, path, definitions));
   }
 
-  return inferPrimitive(value as Exclude<typeof value, JsonValue[] | { [key: string]: JsonValue }>);
+  return Array.from(types).sort().join(" | ");
 };
 
 export const jsonToTs = (value: JsonValue): string => {
-  const definitions: DefinitionMap = new Map();
-  const rootType = inferType(value, ["Root"], definitions);
+  // Root is reserved first so that no nested type can take its name.
+  const definitions: DefinitionMap = new Map([["Root", ""]]);
+  const rootType = inferType([value], ["Root"], definitions);
 
-  if (!definitions.has("Root")) {
+  if (rootType !== "Root") {
     definitions.set("Root", `type Root = ${rootType};`);
-  } else {
-    definitions.set("Root", definitions.get("Root") ?? `type Root = ${rootType};`);
   }
 
   const ordered = Array.from(definitions.entries()).sort((a, b) => {

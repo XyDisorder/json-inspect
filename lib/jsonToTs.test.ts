@@ -1,6 +1,27 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { jsonToTs } from "@/lib/jsonToTs";
+import type { JsonValue } from "@/lib/treeBuilder";
+
+/** Checks `const v: Root = <json>` with the real compiler: catches missing or wrong fields. */
+const typeErrors = (values: JsonValue[]): string[] => {
+  const sources = new Map(
+    values.map((value, index) => [
+      `sample${index}.ts`,
+      `${jsonToTs(value)}\nexport const v: Root = ${JSON.stringify(value)};`,
+    ]),
+  );
+  const options: ts.CompilerOptions = { strict: true, noEmit: true, types: [], target: ts.ScriptTarget.ES2022 };
+  const host = ts.createCompilerHost(options);
+  const readSource = host.getSourceFile.bind(host);
+  host.getSourceFile = (name, target) => {
+    const source = sources.get(name);
+    return source === undefined ? readSource(name, target) : ts.createSourceFile(name, source, target);
+  };
+  return ts
+    .getPreEmitDiagnostics(ts.createProgram([...sources.keys()], options, host))
+    .map(({ file, messageText }) => `${file?.fileName}: ${ts.flattenDiagnosticMessageText(messageText, " ")}`);
+};
 
 const syntaxErrors = (source: string): string[] =>
   (ts.transpileModule(source, { reportDiagnostics: true }).diagnostics ?? []).map((diagnostic) =>
@@ -46,16 +67,39 @@ describe("jsonToTs", () => {
     expect(syntaxErrors(jsonToTs({ user: { firstName: "A" }, items: [{ id: 1 }] }))).toEqual([]);
   });
 
-  // Known defects: fix one, then turn its it.fails into it.
-  it.fails("generates valid TypeScript for keys that are not identifiers", () => {
+  it("generates valid TypeScript for keys that are not identifiers", () => {
     expect(syntaxErrors(jsonToTs({ "content-type": "json" }))).toEqual([]);
   });
 
-  it.fails("keeps the fields of every object in a mixed array", () => {
+  it("keeps the fields of every object in a mixed array", () => {
     expect(jsonToTs([{ a: 1 }, { b: "x" }])).toMatch(/\bb\??: string/);
   });
 
-  it.fails("keeps objects apart when their type names collide", () => {
+  it("keeps objects apart when their type names collide", () => {
     expect(jsonToTs({ "a-b": { x: 1 }, aB: { y: 2 } })).toMatch(/\by: number/);
   });
+
+  it("marks a field missing from some array items as optional", () => {
+    expect(jsonToTs([{ id: 1 }, { id: 2, tag: null }, { id: 3, tag: "x" }])).toBe(
+      "type Root = Array<RootItem>;\n\ntype RootItem = {\n  id: number;\n  tag?: null | string;\n};",
+    );
+  });
+
+  it("merges objects nested inside array items", () => {
+    expect(jsonToTs([{ user: { a: 1 } }, { user: { b: 2 } }])).toContain(
+      "type RootItemUser = {\n  a?: number;\n  b?: number;\n};",
+    );
+  });
+
+  it("generates types that accept the JSON they come from", () => {
+    expect(
+      typeErrors([
+        [{ a: 1 }, { b: "x" }, "text", null, []],
+        [[], [1], ["a"], [{ x: 1 }, { y: [] }]],
+        { "a-b": { x: 1 }, aB: { y: 2 }, AB2: { z: 3 } },
+        { "": { a: 1 }, "é": { b: 2 }, root: { c: 3 }, "1": 1, 'q"uote\n': true, class: {} },
+        [{ list: [] }, { list: [{ id: 1 }] }, {}],
+      ]),
+    ).toEqual([]);
+  }, 30_000);
 });

@@ -27,12 +27,17 @@ describe("compareJsonText", () => {
     expect(compareJsonText("", "")).toEqual([]);
   });
 
-  // Known defect: fix, then turn it.fails into it.
-  it.fails("does not report a duplicate key when an array item is added", () => {
+  it("does not report a duplicate key when an array item is added", () => {
     const diffs = compareJsonText(
       format({ items: [{ id: 1 }] }),
       format({ items: [{ id: 1 }, { id: 2 }] }),
     );
     expect(diffs.filter((diff) => diff.path === "items.id")).toEqual([]);
+  });
+
+  it("finds a duplicate key inside an array item", () => {
+    expect(compareJsonText('[{"id":1}]', '[{"id":1,"id":2}]')).toEqual([
+      { path: "root.0.id", type: "added", rightValue: "2" },
+    ]);
   });
 });
