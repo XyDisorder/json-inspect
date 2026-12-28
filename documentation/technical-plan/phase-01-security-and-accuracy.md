@@ -1,6 +1,6 @@
 # Phase 1 — Security upgrade and accurate public claims
 
-**Status:** in-progress
+**Status:** done
 **Depends on:** adoption complete
 **Demonstrable to a non-dev?** yes
 
@@ -35,9 +35,9 @@ Get the public site onto patched dependencies and make its public statements tru
    - MIT LICENSE added, X account removed (2026-12-28)
 
 ## React2Shell follow-up (CVE-2025-55182)
-Checks left open in the root security notes, for the owner:
+Checks left open in the root security notes, all closed 2026-12-28:
 - [x] Netlify deploys and members, 3–9 December 2025: checked by the owner, nothing abnormal (answer of 2026-12-28)
-- [ ] Owner: look for secret variables in the Netlify site settings; replace any that existed then. The owner does not know.
+- [x] Netlify secret variables: checked by the owner, none found (2026-12-28).
   No commit has ever read one: only public `NEXT_PUBLIC_*` values and `CI`
 - [x] Google Safe Browsing or Search Console "Security issues": checked by the owner, no problem mentioned (2026-12-28)
 - [x] Scripts served by the live site (2026-12-28, three pages): only the site's own chunks, no iframe, no unknown domain
@@ -52,4 +52,4 @@ Exposure window: disclosed 2025-12-03, fixed for 16.0.x in 16.0.7; this repo mov
 ## Done when
 - [x] No untriaged critical or high production advisory
 - [x] Policies and metadata match actual behavior (slices 2 and 3)
-- [ ] Netlify secret variables checked (above)
+- [x] Netlify secret variables checked (above)

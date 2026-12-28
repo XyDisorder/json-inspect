@@ -4,6 +4,7 @@
 > `changelog-archive.md` (create it if missing).
 
 ## 2026-12-28
+- Phase 1 closed: the owner found no secret variable in Netlify.
 - Phase 2 closed. Phase 1: owner checked Netlify deploys and Google; only the Netlify secret variables remain to check.
 - Shipjaw docs and `AGENTS.md` committed to the public repository, with the owner's agreement.
 - Added two Playwright tests (inspect, compare, reload) to the project and to CI; enabled four stricter TypeScript flags.
