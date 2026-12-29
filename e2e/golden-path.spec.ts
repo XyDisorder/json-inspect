@@ -38,7 +38,7 @@ test("paste JSON, explore every view, and find it again after a reload", async (
   await expect(page.getByText("root.user.tags.0")).toBeVisible();
 
   await page.getByRole("tab", { name: "Schema", exact: true }).click();
-  await expect(output).toContainText('"key": "active"');
+  await expect(output).toContainText('"active": {');
 
   await page.getByRole("tab", { name: "Types", exact: true }).click();
   await expect(output).toContainText("active: boolean;");

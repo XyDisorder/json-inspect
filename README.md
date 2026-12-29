@@ -5,7 +5,7 @@
 - 🌳 **Navigate** nested objects/arrays with a collapsible tree view  
 - 🛣️ **List all paths** in dot-notation (`user.address.city`)  
 - 🛠️ **Generate TypeScript types** automatically  
-- 📐 **View minimal schemas** for objects & arrays  
+- 📐 **Generate a JSON Schema** (draft 2020-12)  
 - 🔄 **Compare two JSON** side-by-side with visual diff (GitHub-style)
 - ⚡ **Work instantly** as you paste JSON (no backend, no login)
 
@@ -35,7 +35,7 @@ Automatically infer:
 Output a clean, readable `type Root = { ... }`.
 
 ### 📐 5. Schema View  
-Minimal, human-friendly schema for quick understanding.
+A standard JSON Schema (draft 2020-12) deduced from your data: array items are described once, and keys missing from some are not required.
 
 ### 🔄 6. JSON Comparison  
 Compare two JSON side-by-side with:
