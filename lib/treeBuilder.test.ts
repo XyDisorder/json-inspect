@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTree } from "@/lib/treeBuilder";
+import { buildTree, listPathsToExpand } from "@/lib/treeBuilder";
 
 describe("buildTree", () => {
   it("builds nested nodes with dot paths, array indexes included", () => {
@@ -51,5 +51,19 @@ describe("buildTree", () => {
       ["", "root."],
       ["root", "root.root"],
     ]);
+  });
+});
+
+describe("listPathsToExpand", () => {
+  it("opens every node that has children", () => {
+    expect(listPathsToExpand(buildTree({ a: { b: [1] }, c: {}, d: 1 }), 100)).toEqual({
+      paths: ["root", "root.a", "root.a.b"],
+      isComplete: true,
+    });
+  });
+
+  it("opens the first levels and skips what would exceed the limit", () => {
+    const tree = buildTree({ big: Array.from({ length: 50 }, () => 0), small: [1] });
+    expect(listPathsToExpand(tree, 10)).toEqual({ paths: ["root", "root.small"], isComplete: false });
   });
 });

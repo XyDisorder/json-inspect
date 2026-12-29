@@ -1,7 +1,10 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import type { TreeNode } from "@/lib/treeBuilder";
+import ActionButton from "@/components/ui/ActionButton";
+import { listPathsToExpand, type TreeNode } from "@/lib/treeBuilder";
+
+const MAX_EXPANDED_NODES = 2000;
 
 type JsonTreeProps = {
   tree: TreeNode;
@@ -11,11 +14,23 @@ type JsonTreeProps = {
 const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
   // Nodes start collapsed, including those of a document that arrives later.
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [isPartlyExpanded, setIsPartlyExpanded] = useState(false);
   const [activePath, setActivePath] = useState<string>(tree.path);
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
   const handleToggle = (path: string) => {
     setExpanded((prev) => ({ ...prev, [path]: !prev[path] }));
+  };
+
+  const expandAll = () => {
+    const { paths, isComplete } = listPathsToExpand(tree, MAX_EXPANDED_NODES);
+    setExpanded(Object.fromEntries(paths.map((path) => [path, true])));
+    setIsPartlyExpanded(!isComplete);
+  };
+
+  const collapseAll = () => {
+    setExpanded({});
+    setIsPartlyExpanded(false);
   };
 
   const matchCache = new Map<string, boolean>();
@@ -97,7 +112,20 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
     );
   };
 
-  return <div className="space-y-2 text-gray-900 dark:text-white overflow-x-auto">{renderNode(tree)}</div>;
+  return (
+    <div className="space-y-3">
+      {tree.children.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <ActionButton onClick={expandAll}>Expand all</ActionButton>
+          <ActionButton onClick={collapseAll}>Collapse all</ActionButton>
+          <p role="status" className="text-xs text-gray-600 dark:text-slate-400">
+            {isPartlyExpanded && "Large document: only the first levels were opened."}
+          </p>
+        </div>
+      )}
+      <div className="space-y-2 text-gray-900 dark:text-white overflow-x-auto">{renderNode(tree)}</div>
+    </div>
+  );
 };
 
 export default JsonTree;

@@ -6,10 +6,12 @@ import { useJsonCompareHighlight } from "@/lib/useJsonCompareHighlight";
 import type { CompareSide } from "@/lib/useJsonComparison";
 import { useFormatWarning } from "@/lib/useFormatWarning";
 import { useJsonSearch } from "@/lib/useJsonSearch";
+import { useOpenFile } from "@/lib/useOpenFile";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 import FormatWarning from "@/components/ui/FormatWarning";
 import JsonStatus from "@/components/ui/JsonStatus";
+import OpenFileButton from "@/components/ui/OpenFileButton";
 
 type JsonCompareTextareaProps = {
   side: CompareSide;
@@ -44,6 +46,7 @@ const JsonCompareTextarea = ({
   isFullscreen = false,
 }: JsonCompareTextareaProps) => {
   const { text: value, json, error, changeText, format, clear } = side;
+  const file = useOpenFile(changeText);
   const [copied, setCopied] = useState(false);
   const errorId = useId();
   const name = isLeft ? "Left JSON" : "Right JSON";
@@ -79,14 +82,15 @@ const JsonCompareTextarea = ({
 
   return (
     <div className={`space-y-4 ${isFullscreen ? "h-full flex flex-col" : ""}`}>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className={`text-sm uppercase tracking-[0.2em] ${labelColor}`}>{label}</h2>
             {!isFullscreen && (
               <p className="text-xs text-gray-600 dark:text-slate-400">{isLeft ? "First JSON to compare" : "Second JSON to compare"}</p>
             )}
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <OpenFileButton label={`Open file as ${name}`} onFile={file.openFile} />
             <button
               type="button"
               aria-label={`Format ${name}`}
@@ -115,7 +119,7 @@ const JsonCompareTextarea = ({
           compactLabel={`Search ${name}`}
         />
         <FormatWarning warning={formatWarning} textareaRef={textareaRef} />
-      <div className={`relative ${isFullscreen ? "flex-1 min-h-0" : ""}`}>
+      <div {...file.dropProps} className={`relative ${isFullscreen ? "flex-1 min-h-0" : ""}`}>
         <button
           type="button"
           title="Copy JSON"
@@ -199,6 +203,11 @@ const JsonCompareTextarea = ({
           </div>
         )}
       </div>
+      {file.error && (
+        <p role="alert" className="text-sm text-rose-600 dark:text-rose-300">
+          {file.error}
+        </p>
+      )}
       <JsonStatus errorId={errorId} error={error} errorPrefix="Error" validText={value ? "Valid JSON ✓" : null} />
     </div>
   );

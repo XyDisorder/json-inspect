@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test, type Locator } from "@playwright/test";
 
 /** Retries until the page reacts: text typed before React takes over the page is lost. */
@@ -137,4 +138,35 @@ test("Format asks before it removes duplicate keys", async ({ page }) => {
   await expect(left).toHaveValue(duplicated);
   await question.getByRole("button", { name: "Format anyway" }).click();
   await expect(left).toHaveValue(formatted);
+});
+
+test("open a file, expand the tree and download the types", async ({ page }) => {
+  const file = (name: string, text: string) => ({ name, mimeType: "application/json", buffer: Buffer.from(text) });
+  const input = page.getByRole("textbox", { name: "JSON input" });
+  await fillUntil(input, '{"a":1}', page.getByText("1 keys", { exact: true }));
+
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Open file as JSON input" }).click();
+  await (await chooserPromise).setFiles(file("user.json", '\uFEFF{"user":{"name":"Ada"}}'));
+  await expect(input).toHaveValue('{"user":{"name":"Ada"}}');
+
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(page.getByTitle("root.user.name", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Collapse all" }).click();
+  await expect(page.getByTitle("root.user", { exact: true })).toBeHidden();
+
+  await page.getByRole("tab", { name: "Types" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("tabpanel").getByRole("button", { name: "Download" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("types.ts");
+  expect(await readFile(await download.path(), "utf8")).toContain("name: string;");
+
+  const dropped = await page.evaluateHandle(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(['{"dropped":true}'], "dropped.json"));
+    return data;
+  });
+  await input.dispatchEvent("drop", { dataTransfer: dropped });
+  await expect(input).toHaveValue('{"dropped":true}');
 });

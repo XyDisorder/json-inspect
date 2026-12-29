@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { downloadText } from "@/lib/downloadText";
 import { useFormatWarning } from "@/lib/useFormatWarning";
 import { useJsonSearch } from "@/lib/useJsonSearch";
+import { useOpenFile } from "@/lib/useOpenFile";
 import JsonSearchBar from "@/components/ui/JsonSearchBar";
 import JsonHighlightOverlay from "@/components/ui/JsonHighlightOverlay";
 import FullscreenDialog from "@/components/ui/FullscreenDialog";
+import ActionButton from "@/components/ui/ActionButton";
 import FormatWarning from "@/components/ui/FormatWarning";
 import JsonStatus from "@/components/ui/JsonStatus";
+import OpenFileButton from "@/components/ui/OpenFileButton";
 
 type JsonInputProps = {
   value: string;
@@ -17,6 +21,7 @@ type JsonInputProps = {
 };
 
 const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
+  const file = useOpenFile(onChange);
   const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const errorId = useId();
@@ -48,7 +53,7 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
     searchToUse: ReturnType<typeof useJsonSearch>,
     isFullscreenMode = false,
   ) => (
-    <div className={`relative ${isFullscreenMode ? "h-full min-h-0" : ""}`}>
+    <div {...file.dropProps} className={`relative ${isFullscreenMode ? "h-full min-h-0" : ""}`}>
       <button
         type="button"
         title="Copy JSON"
@@ -104,28 +109,18 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
   return (
     <>
       <div className="space-y-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="space-y-3">
           <div>
             <h2 className="text-sm uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">JSON INPUT</h2>
-            <p className="text-sm text-gray-600 dark:text-slate-400">Paste JSON - updates propagate instantly.</p>
+            <p className="text-sm text-gray-600 dark:text-slate-400">Paste JSON or drop a file - updates propagate instantly.</p>
           </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              className="rounded-full border border-gray-200 dark:border-white/20 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-200 shadow-sm dark:shadow-none"
-              onClick={formatWarning.requestFormat}
-            >
-              Format JSON
-            </button>
-            <button
-              type="button"
-              title="Fullscreen"
-              aria-label="Fullscreen"
-              className="rounded-full border border-gray-200 dark:border-white/20 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-white transition hover:border-emerald-500 hover:bg-emerald-50 dark:hover:border-emerald-300 dark:hover:bg-emerald-500/20 hover:text-emerald-700 dark:hover:text-emerald-200 shadow-sm dark:shadow-none"
-              onClick={() => setIsFullscreen(true)}
-            >
+          <div className="flex flex-wrap gap-2">
+            <OpenFileButton label="Open file as JSON input" onFile={file.openFile} />
+            <ActionButton onClick={formatWarning.requestFormat}>Format JSON</ActionButton>
+            <ActionButton onClick={() => downloadText(value, "data.json")}>Download</ActionButton>
+            <ActionButton aria-label="Fullscreen" onClick={() => setIsFullscreen(true)}>
               ⛶ Fullscreen
-            </button>
+            </ActionButton>
           </div>
         </div>
         <JsonSearchBar
@@ -138,6 +133,11 @@ const JsonInput = ({ value, error, onChange, onFormat }: JsonInputProps) => {
         />
         {!isFullscreen && <FormatWarning warning={formatWarning} textareaRef={textareaRef} />}
         {renderTextarea(textareaRef, highlightRef, search, false)}
+        {file.error && (
+          <p role="alert" className="text-sm text-rose-600 dark:text-rose-300">
+            {file.error}
+          </p>
+        )}
         <JsonStatus errorId={errorId} error={error} errorPrefix="Syntax error" validText="Valid JSON ready" />
       </div>
 

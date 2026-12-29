@@ -38,3 +38,27 @@ export const buildTree = (value: JsonValue, path = "root", key = "root"): TreeNo
     children: [],
   };
 };
+
+/**
+ * Paths to open so that the tree shows as much as possible, level by level, without exceeding
+ * `maxNodes` visible nodes: drawing every node of a large document would freeze the page.
+ */
+export const listPathsToExpand = (tree: TreeNode, maxNodes: number): { paths: string[]; isComplete: boolean } => {
+  const paths: string[] = [];
+  const queue = [tree];
+  let visible = 1;
+  let isComplete = true;
+
+  for (const node of queue) {
+    if (node.children.length === 0) continue;
+    if (visible + node.children.length > maxNodes) {
+      isComplete = false;
+      continue;
+    }
+    visible += node.children.length;
+    paths.push(node.path);
+    for (const child of node.children) queue.push(child);
+  }
+
+  return { paths, isComplete };
+};
