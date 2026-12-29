@@ -45,7 +45,7 @@ const JsonCompareTextarea = ({
   placeholder,
   isFullscreen = false,
 }: JsonCompareTextareaProps) => {
-  const { text: value, json, error, changeText, format, clear } = side;
+  const { text: value, isValid, error, changeText, format, clear } = side;
   const file = useOpenFile(changeText);
   const [copied, setCopied] = useState(false);
   const errorId = useId();
@@ -54,8 +54,8 @@ const JsonCompareTextarea = ({
   const searchHighlightRef = useRef<HTMLPreElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const { highlightLines, segments } = useJsonCompareHighlight(value, diffs, isLeft, json);
-  const formatWarning = useFormatWarning(value, json !== undefined, format);
+  const { highlightLines, segments } = useJsonCompareHighlight(value, diffs, isLeft);
+  const formatWarning = useFormatWarning(value, isValid, format);
   const search = useJsonSearch(value, textareaRef, searchHighlightRef);
 
   // Sync scroll between textarea and overlays

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { listDuplicateKeys } from "@/lib/jsonTextScan";
+import { listDuplicateKeys } from "@/lib/jsonDocument";
 
 /**
  * Asks before formatting text that repeats keys, because formatting keeps only their last value.

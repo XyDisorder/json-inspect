@@ -1,7 +1,5 @@
 import { useMemo } from "react";
 import type { JsonDiff } from "@/lib/jsonCompare";
-import { buildPathToLineMap } from "@/lib/jsonPathToLine";
-import type { JsonValue } from "@/lib/jsonValue";
 
 type LineSegment = {
   text: string;
@@ -14,41 +12,34 @@ type LineSegment = {
  * Gives the diff type of each line to highlight on one side. When several diffs share a line,
  * the deepest path wins, then "modified".
  */
-export const getLineDiffTypes = (
-  text: string,
-  diffs: JsonDiff[],
-  isLeft: boolean,
-  jsonValue: JsonValue | undefined,
-): Map<number, JsonDiff["type"]> => {
+export const getLineDiffTypes = (diffs: JsonDiff[], isLeft: boolean): Map<number, JsonDiff["type"]> => {
   const best = new Map<number, { type: JsonDiff["type"]; depth: number }>();
-  const pathToLines = buildPathToLineMap(text, jsonValue);
   const sideType = isLeft ? "removed" : "added";
 
-  diffs.forEach(({ path, type }) => {
-    if (type !== sideType && type !== "modified") return;
-    const depth = path.split(".").length;
+  diffs.forEach(({ type, left, right }) => {
+    const side = isLeft ? left : right;
+    if (!side || (type !== sideType && type !== "modified")) return;
+    const depth = side.path.split(".").length;
 
-    pathToLines.get(path)?.forEach((lineIndex) => {
-      const current = best.get(lineIndex);
-      if (!current || depth > current.depth || (depth === current.depth && type === "modified")) {
-        best.set(lineIndex, { type, depth });
+    side.lines.forEach(({ first, last }) => {
+      for (let line = first; line <= last; line += 1) {
+        const current = best.get(line);
+        if (!current || depth > current.depth || (depth === current.depth && type === "modified")) {
+          best.set(line, { type, depth });
+        }
       }
     });
   });
 
-  return new Map(Array.from(best, ([lineIndex, { type }]) => [lineIndex, type]));
+  return new Map(Array.from(best, ([line, { type }]) => [line, type]));
 };
 
 export const useJsonCompareHighlight = (
   text: string,
   diffs: JsonDiff[],
   isLeft: boolean,
-  jsonValue: JsonValue | undefined,
 ) => {
-  const highlightLines = useMemo(
-    () => getLineDiffTypes(text, diffs, isLeft, jsonValue),
-    [text, diffs, isLeft, jsonValue],
-  );
+  const highlightLines = useMemo(() => getLineDiffTypes(diffs, isLeft), [diffs, isLeft]);
 
   const segments = useMemo((): LineSegment[] => {
     if (!text) return [];

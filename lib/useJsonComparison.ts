@@ -1,14 +1,13 @@
 import { useMemo, useState } from "react";
 import { editCompareDraft } from "@/lib/compareDraft";
-import { compareJsonDocuments, listJsonDifferences } from "@/lib/jsonCompareText";
+import { compareJson } from "@/lib/jsonCompare";
 import { validateJson } from "@/lib/jsonValidator";
 import { savedLeftText, savedRightText, useSavedText, type SavedText } from "@/lib/savedText";
-import type { JsonValue } from "@/lib/jsonValue";
 
 export type CompareSide = {
   text: string;
-  /** undefined when the text is empty or invalid; null is a JSON value. */
-  json: JsonValue | undefined;
+  /** False while the text is empty or is not JSON. */
+  isValid: boolean;
   error: string | null;
   changeText: (text: string) => void;
   format: () => void;
@@ -35,7 +34,7 @@ const useCompareSide = (saved: SavedText): CompareSide => {
 
   return {
     text,
-    json: parsed.valid ? parsed.value : undefined,
+    isValid: parsed.valid,
     error: text ? (parsed.error ?? null) : null,
     changeText,
     format,
@@ -47,16 +46,11 @@ export const useJsonComparison = () => {
   const left = useCompareSide(savedLeftText);
   const right = useCompareSide(savedRightText);
 
+  // Empty while either side has no JSON.
   const diffs = useMemo(
-    () => compareJsonDocuments(left.json, right.json, left.text, right.text),
-    [left.json, right.json, left.text, right.text],
+    () => (left.isValid && right.isValid ? compareJson(left.text, right.text) : []),
+    [left.isValid, right.isValid, left.text, right.text],
   );
 
-  const differences = useMemo(
-    () => listJsonDifferences(left.json, right.json, left.text, right.text),
-    [left.json, right.json, left.text, right.text],
-  );
-
-  /** `diffs` colours the text areas; `differences` is the list shown to the reader. */
-  return { left, right, diffs, differences };
+  return { left, right, diffs };
 };

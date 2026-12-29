@@ -25,7 +25,7 @@ const VIEW_PANEL_ID = "json-view";
 
 const FieldLensPage = () => {
   const inspector = useJsonInspector();
-  const { left, right, diffs, differences } = useJsonComparison();
+  const { left, right, diffs } = useJsonComparison();
   const [activeTab, setActiveTab] = useState<string>("tree");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [panelMode, setPanelMode] = useState<"split" | "input" | "output">("split");
@@ -122,13 +122,13 @@ const FieldLensPage = () => {
             <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-surface-raised/80 p-6 shadow-sm dark:shadow-glow">
               <JsonCompareInput left={left} right={right} diffs={diffs} />
             </div>
-            {left.json !== undefined && right.json !== undefined && (
+            {left.isValid && right.isValid && (
               <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-surface-raised/80 p-6 shadow-sm dark:shadow-glow">
                 <div className="mb-4">
                   <h2 className="text-sm uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">DIFFERENCES</h2>
                   <p className="text-xs text-gray-600 dark:text-slate-400">Visual comparison of the two JSON structures</p>
                 </div>
-                <JsonCompare diffs={differences} />
+                <JsonCompare diffs={diffs} />
               </div>
             )}
           </section>

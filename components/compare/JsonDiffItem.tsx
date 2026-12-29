@@ -1,7 +1,6 @@
 "use client";
 
 import type { JsonDiff } from "@/lib/jsonCompare";
-import type { JsonValue } from "@/lib/jsonValue";
 
 type JsonDiffItemProps = {
   diff: JsonDiff;
@@ -22,34 +21,32 @@ const JsonDiffItem = ({ diff, index }: JsonDiffItemProps) => {
     }
   };
 
-  const formatValue = (value: JsonValue): string => JSON.stringify(value, null, 2);
-
-  const { duplicates } = diff;
-  const leftText = duplicates ? duplicates.left.join("\n") : diff.leftValue !== undefined && formatValue(diff.leftValue);
-  const rightText = duplicates ? duplicates.right.join("\n") : diff.rightValue !== undefined && formatValue(diff.rightValue);
+  const { left, right, isDuplicateKey } = diff;
+  // An array item keeps its identity when another one is inserted before it, but its index changes.
+  const path = left && right && left.path !== right.path ? `${left.path} → ${right.path}` : diff.path;
 
   return (
     <div key={`${diff.path}-${index}`} className={`rounded-xl border p-3 text-sm ${getDiffColor(diff.type)}`}>
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-xs font-semibold text-gray-900 dark:text-white">{diff.path}</span>
+        <span className="font-mono text-xs font-semibold text-gray-900 dark:text-white">{path}</span>
         <span className="rounded-full border border-gray-300 dark:border-white/20 bg-white dark:bg-transparent px-2 py-0.5 text-xs uppercase tracking-wide text-gray-700 dark:text-white">{diff.type}</span>
       </div>
-      {duplicates && (
+      {isDuplicateKey && (
         <p className="mb-2 text-xs text-gray-700 dark:text-slate-300">
           Duplicate key: every value is shown, but JSON parsers usually keep only the last one.
         </p>
       )}
       <div className="grid gap-2 font-mono text-xs">
-        {leftText && (
+        {left && (
           <div>
             <span className="text-gray-600 dark:text-slate-400">Left:</span>
-            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{leftText}</pre>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{left.text}</pre>
           </div>
         )}
-        {rightText && (
+        {right && (
           <div>
             <span className="text-gray-600 dark:text-slate-400">Right:</span>
-            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{rightText}</pre>
+            <pre className="mt-1 whitespace-pre-wrap break-words rounded bg-white dark:bg-black/30 p-2 text-gray-900 dark:text-white border border-gray-200 dark:border-transparent">{right.text}</pre>
           </div>
         )}
       </div>

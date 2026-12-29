@@ -1,4 +1,4 @@
-import { listDuplicateKeys } from "@/lib/jsonTextScan";
+import { listDuplicateKeys } from "@/lib/jsonDocument";
 import { validateJson } from "@/lib/jsonValidator";
 
 export type CompareDraft = {
