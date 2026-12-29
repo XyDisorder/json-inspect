@@ -1,4 +1,4 @@
-import { listDuplicateKeys } from "@/lib/jsonDocument";
+import { formatJson, listDuplicateKeys, readJsonDocument } from "@/lib/jsonDocument";
 import { validateJson } from "@/lib/jsonValidator";
 
 export type CompareDraft = {
@@ -15,10 +15,9 @@ export type CompareDraft = {
 export const editCompareDraft = (nextText: string, formatted: string): CompareDraft => {
   if (!nextText) return { text: "", formatted: "" };
 
-  const { valid, value } = validateJson(nextText);
-  if (!valid) return { text: nextText, formatted };
+  if (!validateJson(nextText).valid) return { text: nextText, formatted };
 
-  const nextFormatted = JSON.stringify(value, null, 2);
+  const nextFormatted = formatJson(readJsonDocument(nextText));
   return nextFormatted === formatted || listDuplicateKeys(nextText).length > 0
     ? { text: nextText, formatted }
     : { text: nextFormatted, formatted: nextFormatted };

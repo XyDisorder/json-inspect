@@ -1,14 +1,14 @@
 # Phase 4 — Daily use and exact results
 
-**Status:** in-progress
+**Status:** done
 **Depends on:** phase 3
 **Demonstrable to a non-dev?** yes
 
 ## User can…
-- [ ] Open a `.json` file (button or drop), download each result, expand the whole tree
-- [ ] Get a standard JSON Schema that describes array items once
-- [ ] Compare arrays and see an inserted item as one addition
-- [ ] Trust large numbers in compare, Format and the tree
+- [x] Open a `.json` file (button or drop), download each result, expand the whole tree
+- [x] Get a standard JSON Schema that describes array items once
+- [x] Compare arrays and see an inserted item as one addition
+- [x] Trust large numbers in compare, Format and the tree
 
 ## Out of scope
 - Sending files anywhere; editing the tree; detecting moved items; validating a document against a schema
@@ -27,4 +27,4 @@
 4. Exact numbers
 
 ## Done when
-- [ ] Gate passes, axe included; every slice has tests
+- [x] Gate passes, axe included; every slice has tests

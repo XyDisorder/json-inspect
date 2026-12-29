@@ -21,7 +21,7 @@ Perfect for backend devs, frontend devs, data engineers, or anyone dealing with 
 Paste JSON → instantly see structure, paths, types, and schema.
 
 ### 🌳 2. Tree View  
-A clean, collapsible explorer for deeply nested data.
+Open or drop a `.json` file, or paste it. A clean, collapsible explorer for deeply nested data.
 
 ### 🛣️ 3. Path Explorer  
 Generate every path inside your data, ideal for mapping, validation, and debugging.
@@ -41,6 +41,8 @@ A standard JSON Schema (draft 2020-12) deduced from your data: array items are d
 Compare two JSON side-by-side with:
 - **Visual diff highlighting** with real-time editing
 - **Color-coded differences**: added (green), removed (red), modified (amber)
+- **Smart array comparison**: an inserted item is one addition, not a change on every line
+- **Exact numbers**: large identifiers are never rounded
 - **Filterable results** by difference type
 - **Synchronized scrolling** between both JSONs
 - **Fullscreen mode** for better visibility

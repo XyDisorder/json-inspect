@@ -3,6 +3,21 @@
 > Short-form ADR. One line per field. Mark `Status: superseded` and move
 > the entry into `decisions-archive.md` immediately.
 
+## 2026-12-29 — Compare reads the text, not parsed values
+**Context:** JSON.parse rounds large numbers and drops repeated keys; three functions rebuilt what it lost and could disagree.
+**Decision:** `lib/jsonDocument.ts` reads the text once; compare, Format and the tree use it. Numbers are equal when their exact value is (`1.0` = `1`).
+**Constraint:** array items are matched by equal content, then by `id`, `_id`, `uuid`, `key` or `name`, then by position.
+**Alternatives:** a big-number library or JSON.parse source access (not in every browser); comparing arrays by position (one insertion marked every item).
+**Challenge:** light self-check, phase 4.
+**Status:** active
+
+## 2026-12-29 — The Schema view is a standard JSON Schema
+**Context:** the previous format was specific to this site and described every array item separately.
+**Decision:** draft 2020-12; a key is required when every sample has it; numbers are always `number`, since one sample cannot prove "integer".
+**Alternatives:** keep both formats — rejected, nothing used the old one.
+**Challenge:** light self-check, phase 4.
+**Status:** active
+
 ## 2026-12-28 — Saved input has a single owner
 **Context:** page and editors each kept a copy of the text, so a stale copy could overwrite a saved draft.
 **Decision:** `lib/savedText.ts` owns the text (memory first, then localStorage); JSON, errors and diffs are derived. Tabs do not sync while the tool is open.

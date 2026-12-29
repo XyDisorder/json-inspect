@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildTree, listPathsToExpand } from "@/lib/treeBuilder";
+import { readJsonDocument } from "@/lib/jsonDocument";
+import type { JsonValue } from "@/lib/jsonValue";
+import { buildTree as buildTreeFromNode, listPathsToExpand } from "@/lib/treeBuilder";
+
+const buildTree = (value: JsonValue) => buildTreeFromNode(readJsonDocument(JSON.stringify(value)));
 
 describe("buildTree", () => {
   it("builds nested nodes with dot paths, array indexes included", () => {
@@ -18,7 +22,7 @@ describe("buildTree", () => {
               path: "root.items.0",
               type: "object",
               children: [
-                { key: "id", path: "root.items.0.id", type: "primitive", value: 1, children: [] },
+                { key: "id", path: "root.items.0.id", type: "primitive", text: "1", children: [] },
               ],
             },
           ],
@@ -32,9 +36,14 @@ describe("buildTree", () => {
       key: "root",
       path: "root",
       type: "primitive",
-      value,
+      text: JSON.stringify(value),
       children: [],
     });
+  });
+
+  it("shows every digit of a number and the last value of a repeated key", () => {
+    const tree = buildTreeFromNode(readJsonDocument('{"id":1,"id":12345678901234567890}'));
+    expect(tree.children.map(({ text }) => text)).toEqual(["12345678901234567890"]);
   });
 
   it("treats empty containers as nodes without children", () => {

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { jsonToPaths } from "@/lib/jsonToPaths";
 import { jsonToSchema } from "@/lib/jsonToSchema";
 import { jsonToTs } from "@/lib/jsonToTs";
+import { formatJson, readJsonDocument } from "@/lib/jsonDocument";
 import { validateJson } from "@/lib/jsonValidator";
 import type { JsonValue } from "@/lib/jsonValue";
 import { savedInspectorText, useSavedText } from "@/lib/savedText";
@@ -30,20 +31,21 @@ const sampleText = JSON.stringify(sampleJson, null, 2);
 export const useJsonInspector = () => {
   const text = useSavedText(savedInspectorText) ?? sampleText;
   const parsed = useMemo(() => validateJson(text), [text]);
-  const [lastValidJson, setLastValidJson] = useState<JsonValue>(sampleJson);
+  const [lastValidText, setLastValidText] = useState(sampleText);
   const [version, setVersion] = useState(0);
 
   // While the text is invalid, the views keep showing the last valid document.
-  const json = parsed.valid ? (parsed.value as JsonValue) : lastValidJson;
+  const validText = parsed.valid ? text : lastValidText;
+  const json = useMemo(() => JSON.parse(validText) as JsonValue, [validText]);
 
   const changeText = (nextText: string) => {
-    setLastValidJson(json);
+    setLastValidText(validText);
     if (validateJson(nextText).valid) setVersion((current) => current + 1);
     savedInspectorText.write(nextText);
   };
 
   const format = () => {
-    if (parsed.valid) changeText(JSON.stringify(parsed.value, null, 2));
+    if (parsed.valid) changeText(formatJson(readJsonDocument(text)));
   };
 
   return {
@@ -53,7 +55,7 @@ export const useJsonInspector = () => {
     format,
     /** Changes with every new valid document, to reset the tree. */
     version,
-    tree: useMemo(() => buildTree(json), [json]),
+    tree: useMemo(() => buildTree(readJsonDocument(validText)), [validText]),
     paths: useMemo(() => jsonToPaths(json), [json]),
     tsTypes: useMemo(() => jsonToTs(json), [json]),
     schema: useMemo(() => jsonToSchema(json), [json]),

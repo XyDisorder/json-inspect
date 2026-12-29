@@ -170,3 +170,21 @@ test("open a file, expand the tree and download the types", async ({ page }) => 
   await input.dispatchEvent("drop", { dataTransfer: dropped });
   await expect(input).toHaveValue('{"dropped":true}');
 });
+
+test("large numbers and inserted items are compared exactly", async ({ page }) => {
+  const input = page.getByRole("textbox", { name: "JSON input" });
+  await fillUntil(input, '{"id":12345678901234567890}', page.getByText("1 keys", { exact: true }));
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(page.getByTitle("12345678901234567890")).toBeVisible();
+  await page.getByRole("button", { name: "Format JSON" }).click();
+  await expect(input).toHaveValue('{\n  "id": 12345678901234567890\n}');
+
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const left = page.getByRole("textbox", { name: "Left JSON", exact: true });
+  await left.fill('[{"id":12345678901234567890,"v":1}]');
+  await page.getByRole("textbox", { name: "Right JSON", exact: true }).fill('[{"id":5},{"id":12345678901234567890,"v":2}]');
+  await expect(left).toHaveValue(/12345678901234567890/);
+  await expect(page.getByRole("button", { name: /^Added:\s*1$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Modified:\s*1$/ })).toBeVisible();
+  await expect(page.getByText("root.0.v → root.1.v")).toBeVisible();
+});

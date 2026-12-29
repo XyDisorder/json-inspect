@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { editCompareDraft } from "@/lib/compareDraft";
 import { compareJson } from "@/lib/jsonCompare";
+import { formatJson, readJsonDocument } from "@/lib/jsonDocument";
 import { validateJson } from "@/lib/jsonValidator";
 import { savedLeftText, savedRightText, useSavedText, type SavedText } from "@/lib/savedText";
 
@@ -27,7 +28,7 @@ const useCompareSide = (saved: SavedText): CompareSide => {
 
   const format = () => {
     if (!parsed.valid) return;
-    const nextText = JSON.stringify(parsed.value, null, 2);
+    const nextText = formatJson(readJsonDocument(text));
     setFormatted(nextText);
     saved.write(nextText);
   };

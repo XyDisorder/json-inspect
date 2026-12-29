@@ -3,6 +3,12 @@
 > Once this passes ~50 entries, move the oldest half into
 > `changelog-archive.md` (create it if missing).
 
+## 2026-12-29
+- Open or drop a file (20 MB maximum), download the input and each result, expand or collapse the whole tree.
+- Schema view replaced by a standard JSON Schema (draft 2020-12).
+- Compare aligns arrays: one inserted item is one addition. Added and removed objects are highlighted in full.
+- Large numbers are no longer rounded in compare, Format and the tree.
+
 ## 2026-12-28
 - "Format" asks before it removes duplicate keys, in the inspector and in compare.
 - Compare: the Differences list shows duplicate keys with all their values; it now uses the same source as the highlighting.

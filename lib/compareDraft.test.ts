@@ -18,6 +18,10 @@ describe("editCompareDraft", () => {
     expect(editCompareDraft(typed, formatted)).toEqual({ text: typed, formatted });
   });
 
+  it("does not round large numbers", () => {
+    expect(editCompareDraft('[12345678901234567890]', "").text).toBe("[\n  12345678901234567890\n]");
+  });
+
   it("keeps text with a duplicate key as typed, since reformatting would drop one", () => {
     const typed = '{"a":1,"a":2}';
     expect(editCompareDraft(typed, formatted)).toEqual({ text: typed, formatted });

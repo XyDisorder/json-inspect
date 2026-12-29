@@ -1,42 +1,37 @@
-import { isPlainObject, type JsonPrimitive, type JsonValue } from "@/lib/jsonValue";
+import { formatPrimitive, groupMembers, type JsonNode } from "@/lib/jsonDocument";
 
 export type TreeNode = {
   key: string;
   path: string;
   type: "object" | "array" | "primitive";
-  value?: JsonPrimitive;
+  /** JSON text of a primitive; numbers keep every digit. */
+  text?: string;
   children: TreeNode[];
 };
 
-export const buildTree = (value: JsonValue, path = "root", key = "root"): TreeNode => {
-
-  if (Array.isArray(value)) {
+/** Like JSON.parse, shows only the last value of a repeated key. */
+export const buildTree = (node: JsonNode, path = "root", key = "root"): TreeNode => {
+  if (node.kind === "array") {
     return {
       key,
       path,
       type: "array",
-      children: value.map((item, index) => buildTree(item, `${path}.${index}`, String(index))),
+      children: node.items.map((item, index) => buildTree(item, `${path}.${index}`, String(index))),
     };
   }
 
-  if (isPlainObject(value)) {
+  if (node.kind === "object") {
     return {
       key,
       path,
       type: "object",
-      children: Object.entries(value).map(([childKey, childValue]) =>
-        buildTree(childValue, `${path}.${childKey}`, childKey),
+      children: Array.from(groupMembers(node)).flatMap(([childKey, nodes]) =>
+        nodes.slice(-1).map((child) => buildTree(child, `${path}.${childKey}`, childKey)),
       ),
     };
   }
 
-  return {
-    key,
-    path,
-    type: "primitive",
-    value,
-    children: [],
-  };
+  return { key, path, type: "primitive", text: formatPrimitive(node), children: [] };
 };
 
 /**

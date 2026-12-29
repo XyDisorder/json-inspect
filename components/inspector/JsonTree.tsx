@@ -42,7 +42,7 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
     const matchesSelf =
       node.key.toLowerCase().includes(normalizedSearch) ||
       node.path.toLowerCase().includes(normalizedSearch) ||
-      (node.type === "primitive" && JSON.stringify(node.value).toLowerCase().includes(normalizedSearch));
+      node.text?.toLowerCase().includes(normalizedSearch) === true;
     const childMatch = node.children.some(doesNodeMatch);
     const result = matchesSelf || childMatch;
     matchCache.set(node.path, result);
@@ -87,8 +87,8 @@ const JsonTree = ({ tree, searchTerm = "" }: JsonTreeProps) => {
                 <p className="text-xs uppercase tracking-wide text-gray-600 dark:text-slate-400">{node.type}</p>
               </div>
               {node.type === "primitive" && (
-                <p className="text-xs text-emerald-700 dark:text-emerald-300 truncate max-w-xs" title={JSON.stringify(node.value)}>
-                  {JSON.stringify(node.value)}
+                <p className="text-xs text-emerald-700 dark:text-emerald-300 truncate max-w-xs" title={node.text}>
+                  {node.text}
                 </p>
               )}
               {node.type === "array" && (
